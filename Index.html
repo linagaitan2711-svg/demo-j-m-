@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>J&M STORE · Tienda Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset y base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Header */
+        .top-bar {
+            background: #000000;
+            color: white;
+            text-align: center;
+            padding: 12px 8px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .main-header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 45px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .logo span {
+            color: #ff3c00;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: 0.3s;
+            background: transparent;
+            border: none;
+            color: #1a1a1a;
+        }
+
+        .mobile-menu-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 15px;
+            transition: 0.3s;
+            padding: 8px 0;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover {
+            color: #ff3c00;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .header-icons i:hover {
+            background: #f5f5f5;
+            color: #ff3c00;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h1 span {
+            color: #ff3c00;
+            display: block;
+            font-size: 56px;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #ff3c00;
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            min-height: 52px;
+            min-width: 160px;
+        }
+
+        .btn-primary:hover {
+            background: #1a1a1a;
+            transform: translateY(-3px);
+        }
+
+        /* ===== SLIDER ===== */
+        .hero-image {
+            position: relative;
+            width: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+            aspect-ratio: 4/3;
+            background: #e8e8e8;
+        }
+
+        .slider-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            border-radius: 30px;
+            will-change: opacity;
+        }
+
+        .slider-img.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .slider-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .slider-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            padding: 0;
+            outline: none;
+        }
+
+        .slider-indicators button.active {
+            background: #ff3c00;
+            transform: scale(1.2);
+        }
+
+        /* Featured Badge */
+        .featured-badge {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8f8f8;
+            padding: 15px 25px;
+            border-radius: 50px;
+            flex: 1 1 auto;
+            min-width: 200px;
+        }
+
+        .badge-item i {
+            font-size: 24px;
+            color: #ff3c00;
+        }
+
+        .badge-item span {
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .section-header a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s;
+            padding: 10px 15px;
+        }
+
+        .section-header a:hover {
+            color: #ff3c00;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+            aspect-ratio: 3/4;
+            scroll-snap-align: start;
+            background: #f5f5f5;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            color: white;
+            padding: 25px 15px 15px;
+        }
+
+        .category-overlay h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .category-overlay p {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .category-overlay .btn-small {
+            background: white;
+            color: #1a1a1a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            min-height: 44px;
+        }
+
+        .category-overlay .btn-small:hover {
+            background: #ff3c00;
+            color: white;
+        }
+
+        /* Products Section */
+        .products-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #f0f0f0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: transparent;
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .product-image-wrapper .placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 200%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-image.loaded {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-category {
+            font-size: 11px;
+            color: #ff3c00;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .product-btn {
+            width: 100%;
+            padding: 14px 10px;
+            background: transparent;
+            border: 2px solid #1a1a1a;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            min-height: 48px;
+            font-size: 15px;
+        }
+
+        .product-btn:hover {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            color: #1a1a1a;
+        }
+
+        .newsletter p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 1px solid #ddd;
+            border-radius: 40px;
+            font-size: 16px;
+            min-height: 52px;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: #ff3c00;
+        }
+
+        .newsletter-btn {
+            background: #ff3c00;
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            min-height: 52px;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        .newsletter-btn:hover {
+            background: #1a1a1a;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 20px 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 17px;
+            margin-bottom: 20px;
+            color: #ff3c00;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #999;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 14px;
+            line-height: 1.6;
+            display: inline-block;
+            padding: 5px 0;
+            cursor: pointer;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-links i {
+            font-size: 24px;
+            color: #999;
+            transition: 0.3s;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #333;
+        }
+
+        .social-links i:hover {
+            background: #ff3c00;
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: none;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            color: #666;
+            transition: 0.3s;
+            padding: 5px 10px;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            color: #ff3c00;
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+            padding-right: 40px;
+        }
+
+        .modal-content h3 {
+            font-size: 18px;
+            color: #ff3c00;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .modal-content p {
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .modal-content ul, .modal-content ol {
+            color: #444;
+            line-height: 1.7;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .modal-content ul li, .modal-content ol li {
+            margin-bottom: 5px;
+        }
+
+        .modal-content strong {
+            color: #1a1a1a;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .categories-grid,
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-content h1 span {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                padding: 20px 0;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+                border-radius: 0 0 20px 20px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu a {
+                width: 100%;
+                text-align: center;
+                padding: 16px 20px;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .nav-menu a:last-child {
+                border-bottom: none;
+            }
+
+            .header-icons {
+                gap: 10px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .hero-content p {
+                margin: 0 auto 25px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .btn-primary {
+                min-width: 140px;
+                padding: 14px 25px;
+            }
+
+            .hero-image {
+                aspect-ratio: 4/3;
+                max-height: 350px;
+            }
+
+            .featured-badge {
+                flex-direction: column;
+            }
+
+            .badge-item {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .categories-grid,
+            .products-grid,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-btn {
+                width: 100%;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+
+            .category-card {
+                min-height: 350px;
+            }
+
+            .product-card {
+                max-width: 100%;
+            }
+
+            .categories-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 15px;
+                padding: 5px 0 20px;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .categories-grid::-webkit-scrollbar {
+                display: none;
+            }
+
+            .category-card {
+                min-width: 280px;
+                scroll-snap-align: start;
+            }
+
+            .modal-content {
+                padding: 25px;
+                margin: 10px;
+            }
+
+            .modal-content h2 {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-bar {
+                font-size: 11px;
+                padding: 10px 5px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content h1 span {
+                font-size: 38px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn-primary {
+                width: 100%;
+            }
+
+            .badge-item {
+                min-width: 100%;
+            }
+
+            .newsletter h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar" role="banner">
+        🚀 ENVÍOS GRATIS A TODO COLOMBIA EN COMPRAS MAYORES A $350.000
+    </div>
+
+    <!-- Header -->
+    <header class="main-header" role="navigation">
+        <div class="logo">
+            <img src="logojim.jpeg" alt="J&M Store Logo">
+            <span>J&M STORE</span>
+        </div>
+
+        <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Menú de navegación">☰</button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="#">Inicio</a>
+            <a href="categorias.html">Colecciones</a>
+            <a href="https://wa.link/ow2gf9" target="_blank">Contacto</a>
+        </nav>
+
+        <div class="header-icons">
+            <i class="fa-regular fa-user" aria-hidden="true"></i>
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <i class="fa-regular fa-cart-shopping" aria-hidden="true"></i>
+        </div>
+    </header>
+
+    <!-- Hero Section CON SLIDER -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>
+                Economia <span>a un click</span>
+            </h1>
+            <p>Tienda Online de productos para tu hogar, mascotas y estilo. Encuentra el mejor precio con envíos a todo Colombia.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="window.location.href='categorias.html'">Comprar ahora</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="slider-container">
+                <img src="slide1.jpeg" alt="Productos destacados" class="slider-img active" data-index="0">
+                <img src="slide2.jpeg" alt="Mascotas" class="slider-img" data-index="1">
+                <img src="slide3.jpeg" alt="Moda y accesorios" class="slider-img" data-index="2">
+                <div class="slider-indicators">
+                    <button class="active" data-index="0" aria-label="Slide 1"></button>
+                    <button data-index="1" aria-label="Slide 2"></button>
+                    <button data-index="2" aria-label="Slide 3"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Badge -->
+    <div class="featured-badge">
+        <div class="badge-item">
+            <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+            <span>Envíos a todo Colombia</span>
+        </div>
+        <div class="badge-item">
+            <i class="fa-solid fa-medal" aria-hidden="true"></i>
+            <span>+ de 1000 productos</span>
+        </div>
+        <div class="badge-item">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Economia a un click</span>
+        </div>
+        <div class="badge-item">
+            <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+            <span>Pagos seguros</span>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="section-header">
+            <h2>Categorías</h2>
+            <a href="categorias.html">Ver todas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="categories-grid">
+            <div class="category-card" onclick="window.location.href='hogar.html'" tabindex="0" role="button">
+                <img src="categoria-hogar.jpeg" alt="Hogar" loading="lazy">
+                <div class="category-overlay">
+                    <h3>Hogar</h3>
+                    <p>Organizadores, cocina y más</p>
+                    <button class="btn-small">Ver productos</button>
+                </div>
+            </div>
+
+            <div class="category-card" onclick="window.location.href='mascotas.html'" tabindex="0" role="button">
+                <img src="categoria-mascotas.jpeg" alt="Mascotas" loading="lazy">
+                <div class="category-overlay">
+                    <h3>Mascotas</h3>
+                    <p>Todo para tu peludo</p>
+                    <button class="btn-small">Ver productos</button>
+                </div>
+            </div>
+
+            <div class="category-card" onclick="window.location.href='moda.html'" tabindex="0" role="button">
+                <img src="categoria-moda.jpeg" alt="Moda y Belleza" loading="lazy">
+                <div class="category-overlay">
+                    <h3>Cuidado, Belleza & accesorios</h3>
+                    <p>Cuidado personal, belleza, accesorios</p>
+                    <button class="btn-small">Ver productos</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section CON LAZY LOADING -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2>Más vendidos</h2>
+            <a href="tienda.html">Ver todos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <div class="placeholder"></div>
+                    <img src="closetarmarioesquinero.jpeg" alt="Closet Armario Esquinero" class="product-image" loading="lazy" data-src="closetarmarioesquinero.jpeg">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Hogar</div>
+                    <div class="product-title">Closet Armario Esquinero</div>
+                    <div class="product-price">$89.900</div>
+                    <button class="product-btn" onclick="comprar('Closet Armario Esquinero')">Agregar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <div class="placeholder"></div>
+                    <img src="alimentador-dispensador-mascotas.jpeg" alt="Alimentador Dispensador" class="product-image" loading="lazy" data-src="alimentador-dispensador-mascotas.jpeg">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Mascotas</div>
+                    <div class="product-title">Alimentador Dispensador</div>
+                    <div class="product-price">$71.300</div>
+                    <button class="product-btn" onclick="comprar('Alimentador Dispensador')">Agregar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <div class="placeholder"></div>
+                    <img src="mochila.jpeg" alt="Mochila Bolso Maleta" class="product-image" loading="lazy" data-src="mochila.jpeg">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Cuidado, belleza y accesorios</div>
+                    <div class="product-title">Mochila Bolso Maleta</div>
+                    <div class="product-price">$62.000</div>
+                    <button class="product-btn" onclick="comprar('Mochila Bolso Maleta')">Agregar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <div class="placeholder"></div>
+                    <img src="zapatero9niveles.png" alt="Zapatero 9 Niveles" class="product-image" loading="lazy" data-src="zapatero9niveles.png">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Hogar</div>
+                    <div class="product-title">Zapatero 9 Niveles</div>
+                    <div class="product-price">$49.600</div>
+                    <button class="product-btn" onclick="comprar('Zapatero 9 Niveles')">Agregar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <h2>¿Quieres recibir ofertas exclusivas?</h2>
+        <p>Suscríbete a nuestro newsletter y recibe promociones especiales</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('¡Gracias por suscribirte!');">
+            <input type="email" class="newsletter-input" placeholder="Tu correo electrónico" required aria-label="Correo electrónico">
+            <button type="submit" class="newsletter-btn">Suscribirme</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>J&M STORE</h4>
+                <ul>
+                    <li><a href="#" onclick="openModal('nosotros')">Sobre nosotros</a></li>
+                    <li><a href="#" onclick="openModal('terminos')">Términos y condiciones</a></li>
+                    <li><a href="#" onclick="openModal('privacidad')">Política de privacidad</a></li>
+                    <li><a href="#" onclick="openModal('trabaja')">Trabaja con nosotros</a></li>
+                    <li><a href="#" onclick="openModal('faq')">Preguntas frecuentes</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Información</h4>
+                <ul>
+                    <li><a href="#" onclick="openModal('envios')">Envíos y entregas</a></li>
+                    <li><a href="#" onclick="openModal('devoluciones')">Devoluciones y garantías</a></li>
+                    <li><a href="#" onclick="openModal('pagos')">Métodos de pago</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="hogar.html">Hogar</a></li>
+                    <li><a href="mascotas.html">Mascotas</a></li>
+                    <li><a href="moda.html">Moda & Belleza</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contáctanos</h4>
+                <ul>
+                    <li><a href="https://wa.link/ow2gf9" target="_blank">WhatsApp: +57 321 385 0020</a></li>
+                    <li><a href="mailto:tienda@jmstore.com">Email: tienda@jmstore.com</a></li>
+                    <li><a href="#">Quebradanegra, Cundinamarca</a></li>
+                </ul>
+                <div class="social-links">
+                    <i class="fa-brands fa-instagram" onclick="window.open('https://instagram.com', '_blank')"></i>
+                    <i class="fa-brands fa-facebook" onclick="window.open('https://facebook.com', '_blank')"></i>
+                    <i class="fa-brands fa-tiktok" onclick="window.open('https://tiktok.com', '_blank')"></i>
+                    <i class="fa-brands fa-whatsapp" onclick="window.open('https://wa.link/ow2gf9', '_blank')"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 J&M STORE · Todos los derechos reservados · Tienda Online
+        </div>
+    </footer>
+
+    <!-- Modal para mostrar contenido -->
+    <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2 id="modalTitle">Título</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // Función para el menú hamburguesa
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('navMenu');
+            const btn = document.querySelector('.mobile-menu-btn');
+            if (!menu.contains(e.target) && !btn.contains(e.target) && menu.classList.contains('active')) {
+                menu.classList.remove('active');
+            }
+        });
+
+        // Función para el botón de compra
+        function comprar(producto) {
+            alert(`¡Has agregado ${producto} al carrito! 🛒\n\nEn la versión completa, esto te llevaría a WhatsApp para completar tu pedido.`);
+        }
+
+        // ===== CONTENIDO DEL MODAL =====
+        const modalContent = {
+            nosotros: {
+                title: "Sobre nosotros",
+                body: `<h3>✨ ¿Quiénes somos?</h3>
+                <p>J&M STORE nació en 2026 con una misión clara: <strong>llevar productos a todo Colombia al mejor precio</strong>. Somos una tienda online apasionada por ofrecer artículos para el hogar, mascotas, moda, herramientas, tecnología y más.</p>
+                <h3>🎯 Nuestra misión</h3>
+                <p>Ofrecer precios justos y un servicio excepcional. Queremos que comprar en línea sea fácil, seguro y divertido.</p>
+                <h3>💎 Nuestros valores</h3>
+                <ul><li><strong>Cercanía:</strong> Atención personalizada y rápida.</li><li><strong>Confianza:</strong> Transparencia en cada compra.</li><li><strong>Pasión:</strong> Amamos lo que hacemos y se nota.</li></ul>
+                <h3>📍 ¿Dónde estamos?</h3>
+                <p>Operamos desde Quebradanegra, Cundinamarca, con envíos a todo el territorio colombiano. ¡Estamos para servirte!</p>
+                <h3>📞 Contáctanos</h3>
+                <p>WhatsApp: <strong>+57 321 385 0020</strong><br>Email: tienda@jmstore.com</p>`
+            },
+            terminos: {
+                title: "Términos y condiciones",
+                body: `<h3>📋 Aceptación de términos</h3>
+                <p>Al realizar una compra en J&M STORE, aceptas los siguientes términos y condiciones.</p>
+                <h3>🛒 Productos y precios</h3>
+                <p>Los precios están expresados en pesos colombianos (COP) e incluyen IVA. Nos reservamos el derecho de modificar precios sin previo aviso.</p>
+                <h3>📦 Disponibilidad</h3>
+                <p>Todos los productos están sujetos a disponibilidad. En caso de no contar con stock, te contactaremos para ofrecer alternativas o reembolsar tu pago.</p>
+                <h3>🚚 Envíos</h3>
+                <p>Los envíos se realizan a todo Colombia. Los tiempos de entrega varían según la ubicación (2-7 días hábiles).</p>
+                <h3>↩️ Devoluciones</h3>
+                <p>Aceptamos devoluciones dentro de los 5 días hábiles posteriores a la recepción del producto, siempre que esté en perfectas condiciones.</p>
+                <h3>🔒 Privacidad</h3>
+                <p>Tus datos personales serán tratados conforme a nuestra Política de Privacidad.</p>
+                <h3>⚖️ Ley aplicable</h3>
+                <p>Estos términos se rigen por las leyes colombianas.</p>`
+            },
+            privacidad: {
+                title: "Política de privacidad",
+                body: `<h3>🔐 Protección de tus datos</h3>
+                <p>En J&M STORE nos tomamos muy en serio tu privacidad. Esta política explica cómo recopilamos, usamos y protegemos tu información personal.</p>
+                <h3>📊 Información que recopilamos</h3>
+                <ul><li>Nombre completo</li><li>Dirección de correo electrónico</li><li>Número de teléfono</li><li>Dirección de envío</li><li>Historial de compras</li></ul>
+                <h3>🔧 Uso de la información</h3>
+                <p>Usamos tus datos para procesar pedidos, enviar actualizaciones de tu compra, mejorar nuestros servicios y enviar promociones si has dado tu consentimiento.</p>
+                <h3>🛡️ Seguridad</h3>
+                <p>Implementamos medidas de seguridad técnicas y organizativas para proteger tu información contra acceso no autorizado.</p>
+                <h3>📧 Tus derechos</h3>
+                <p>Puedes solicitar acceso, rectificación o eliminación de tus datos escribiendo a tienda@jmstore.com.</p>
+                <h3>🍪 Cookies</h3>
+                <p>Usamos cookies para mejorar tu experiencia de navegación. Puedes desactivarlas en la configuración de tu navegador.</p>`
+            },
+            trabaja: {
+                title: "Trabaja con nosotros",
+                body: ``
+            },
+            faq: {
+                title: "Preguntas frecuentes",
+                body: `<h3>❓ ¿Cómo realizo una compra?</h3>
+                <p>Selecciona los productos, agrégalos al carrito y selecciona el botón comprar. Cuando selecciones el botón te dirigirán a WhatsApp donde te comunicarás con un asesor para confirmar tu pedido.</p>
+                <h3>💳 ¿Cuáles son los métodos de pago?</h3>
+                <p>Aceptamos transferencias bancarias, Nequi, Bancolombia y pago contra entrega en Quebradanegra, Cundinamarca.</p>
+                <h3>🚚 ¿Cuánto tardan los envíos?</h3>
+                <p>Los envíos se entregan todos los 15 y 30 de cada mes.</p>
+                <h3>💰 ¿Los precios incluyen envío?</h3>
+                <p>Los envíos son GRATIS en compras mayores a $350.000 COP. Para compras menores, el costo varía según la zona.</p>
+                <h3>🔒 ¿Es seguro comprar aquí?</h3>
+                <p>Sí, trabajamos con pasarelas de pago seguras y protegemos tus datos.</p>
+                <h3>📞 ¿Cómo me contacto con servicio al cliente?</h3>
+                <p>Escríbenos al WhatsApp <strong>+57 321 385 0020</strong> o al correo tienda@jmstore.com. Respondemos en menos de 1 hora en horario laboral.</p>`
+            },
+            envios: {
+                title: "Envíos y entregas",
+                body: `<h3>🚚 Zonas de cobertura</h3>
+                <p>Realizamos envíos a <strong>todo el territorio colombiano</strong>.</p>
+                <h3>⏱️ Tiempos de entrega</h3>
+                <ul><li><strong>Bogotá y principales ciudades:</strong> 2-3 días hábiles</li><li><strong>Otras ciudades capitales:</strong> 3-5 días hábiles</li><li><strong>Zonas rurales y pueblos:</strong> 5-7 días hábiles</li></ul>
+                <h3>💰 Costos de envío</h3>
+                <p>✅ <strong>GRATIS</strong> en compras superiores a $350.000 COP<br>📦 Compras menores: $12.900 COP (ciudades principales)</p>
+                <h3>📦 Seguimiento</h3>
+                <p>Una vez despachado tu pedido, te enviaremos el número de guía por WhatsApp para que puedas rastrearlo.</p>
+                <h3>⚠️ ¿Problemas con tu pedido?</h3>
+                <p>Si tu producto no llega en el tiempo estimado, contáctanos y gestionaremos la novedad con la transportadora.</p>`
+            },
+            devoluciones: {
+                title: "Devoluciones y garantías",
+                body: `<h3>↩️ Política de devoluciones</h3>
+                <p>Tienes <strong>5 días hábiles</strong> después de recibir tu producto para solicitar una devolución, siempre que el producto esté en su empaque original y sin uso.</p>
+                <h3>🔧 Garantía</h3>
+                <p>Todos nuestros productos tienen garantía de <strong>3 meses contra defectos de fábrica</strong>.</p>
+                <h3>📝 ¿Cómo solicitar una devolución?</h3>
+                <ol><li>Contáctanos por WhatsApp explicando el motivo</li><li>Envía fotos o video del producto</li><li>Espera la autorización de devolución</li><li>Empaca el producto y coordina la recogida</li></ol>
+                <h3>💰 Reembolsos</h3>
+                <p>Una vez recibido y verificado el producto, realizaremos el reembolso en un plazo de 3-5 días hábiles.</p>`
+            },
+            pagos: {
+                title: "Métodos de pago",
+                body: `<h3>💳 Aceptamos estos métodos de pago</h3>
+                <h3>🏦 Transferencia bancaria</h3>
+                <p><strong>Bancolombia</strong><br>Titular: J&M STORE SAS</p>
+                <h3>📱 Nequi</h3>
+                <p><strong>Nequi:</strong> 3213850020</p>
+                <h3>💵 Pago contra entrega</h3>
+                <p>Disponible en Quebradanegra, Cundinamarca.</p>
+                <h3>🛡️ Seguridad</h3>
+                <p>Todos nuestros métodos de pago son seguros. No almacenamos información sensible de tus tarjetas.</p>`
+            }
+        };
+
+        // ===== FUNCIONES DEL MODAL =====
+        function openModal(key) {
+            const overlay = document.getElementById('modalOverlay');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+            
+            if (modalContent[key]) {
+                title.textContent = modalContent[key].title;
+                body.innerHTML = modalContent[key].body;
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Cerrar modal con tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // ===== LAZY LOADING AVANZADO PARA PRODUCTOS =====
+        (function() {
+            if ('IntersectionObserver' in window) {
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            const src = img.getAttribute('data-src') || img.getAttribute('src');
+                            
+                            if (src && !img.classList.contains('loaded')) {
+                                const tempImg = new Image();
+                                tempImg.onload = function() {
+                                    img.src = src;
+                                    img.classList.add('loaded');
+                                    const wrapper = img.closest('.product-image-wrapper');
+                                    if (wrapper) {
+                                        const placeholder = wrapper.querySelector('.placeholder');
+                                        if (placeholder) {
+                                            placeholder.style.display = 'none';
+                                        }
+                                    }
+                                };
+                                tempImg.onerror = function() {
+                                    img.src = src;
+                                    img.classList.add('loaded');
+                                    const wrapper = img.closest('.product-image-wrapper');
+                                    if (wrapper) {
+                                        const placeholder = wrapper.querySelector('.placeholder');
+                                        if (placeholder) {
+                                            placeholder.style.display = 'none';
+                                        }
+                                    }
+                                };
+                                tempImg.src = src;
+                                
+                                observer.unobserve(img);
+                            }
+                        }
+                    });
+                }, {
+                    rootMargin: '200px 0px',
+                    threshold: 0.01
+                });
+
+                document.querySelectorAll('.product-image').forEach(img => {
+                    imageObserver.observe(img);
+                });
+            } else {
+                document.querySelectorAll('.product-image').forEach(img => {
+                    const src = img.getAttribute('data-src') || img.getAttribute('src');
+                    if (src) {
+                        img.src = src;
+                        img.classList.add('loaded');
+                        const wrapper = img.closest('.product-image-wrapper');
+                        if (wrapper) {
+                            const placeholder = wrapper.querySelector('.placeholder');
+                            if (placeholder) {
+                                placeholder.style.display = 'none';
+                            }
+                        }
+                    }
+                });
+            }
+        })();
+
+        // ===== SLIDER OPTIMIZADO =====
+        (function() {
+            const sliderImages = document.querySelectorAll('.slider-img');
+            const indicators = document.querySelectorAll('.slider-indicators button');
+            let currentIndex = 0;
+            let sliderInterval;
+            let isTransitioning = false;
+            let imagesLoaded = 0;
+            const totalImages = sliderImages.length;
+
+            function preloadSliderImages() {
+                sliderImages.forEach((img, index) => {
+                    const src = img.getAttribute('src');
+                    if (src) {
+                        const tempImg = new Image();
+                        tempImg.onload = function() {
+                            imagesLoaded++;
+                            if (imagesLoaded === totalImages) {
+                                setTimeout(startSlider, 500);
+                            }
+                        };
+                        tempImg.onerror = function() {
+                            imagesLoaded++;
+                            if (imagesLoaded === totalImages) {
+                                setTimeout(startSlider, 500);
+                            }
+                        };
+                        tempImg.src = src;
+                    }
+                });
+            }
+
+            function goToSlide(index) {
+                if (isTransitioning || index === currentIndex) return;
+                isTransitioning = true;
+
+                sliderImages.forEach(img => img.classList.remove('active'));
+                indicators.forEach(ind => ind.classList.remove('active'));
+
+                sliderImages[index].classList.add('active');
+                indicators[index].classList.add('active');
+                currentIndex = index;
+
+                setTimeout(() => {
+                    isTransitioning = false;
+                }, 600);
+            }
+
+            function nextSlide() {
+                if (isTransitioning) return;
+                let next = (currentIndex + 1) % totalImages;
+                goToSlide(next);
+            }
+
+            function startSlider() {
+                if (sliderInterval) clearInterval(sliderInterval);
+                sliderInterval = setInterval(nextSlide, 5000);
+            }
+
+            function stopSlider() {
+                clearInterval(sliderInterval);
+            }
+
+            indicators.forEach((ind, index) => {
+                ind.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    stopSlider();
+                    goToSlide(index);
+                    setTimeout(startSlider, 3000);
+                });
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                sliderImages.forEach((img, index) => {
+                    if (index === 0) {
+                        img.classList.add('active');
+                    }
+                });
+                indicators[0].classList.add('active');
+                preloadSliderImages();
+            });
+
+            const heroImage = document.querySelector('.hero-image');
+            if (heroImage) {
+                heroImage.addEventListener('mouseenter', stopSlider);
+                heroImage.addEventListener('mouseleave', startSlider);
+                
+                let touchTimeout;
+                heroImage.addEventListener('touchstart', function() {
+                    stopSlider();
+                    clearTimeout(touchTimeout);
+                });
+                
+                heroImage.addEventListener('touchend', function() {
+                    touchTimeout = setTimeout(startSlider, 2000);
+                });
+            }
+
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    stopSlider();
+                } else {
+                    startSlider();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

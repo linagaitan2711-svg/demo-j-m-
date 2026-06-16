@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J&M STORE - Hogar</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f6d5df;
+}
+
+/* BOTÓN VOLVER */
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.back-btn {
+    background: #e63973;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(230, 57, 115, 0.3);
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #c2185b;
+    transform: translateX(-5px);
+}
+
+/* CONTENEDOR PRINCIPAL */
+.wrapper {
+    width: 95%;
+    max-width: 1400px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #e63973;
+}
+
+.cart-box {
+    position: relative;
+}
+
+.cart {
+    background: #e63973;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cart-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 45px;
+    background: #fff;
+    width: 300px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 15px;
+    z-index: 100;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.cart-item button {
+    background: none;
+    border: none;
+    color: red;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* BUSCADOR */
+.search-container {
+    grid-column: 1/-1;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-input {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #f0f0f0;
+    border-radius: 30px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #e63973;
+}
+
+.search-btn {
+    background: #e63973;
+    color: white;
+    border: none;
+    padding: 0 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.search-btn:hover {
+    background: #c2185b;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(135deg, #ff8fab, #ff4d6d);
+    padding: 40px;
+    border-radius: 20px;
+    color: #fff;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* SECCIÓN */
+.section {
+    margin-bottom: 50px;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    color: #e63973;
+    font-size: 28px;
+    border-left: 5px solid #e63973;
+    padding-left: 15px;
+}
+
+/* CONTADOR DE RESULTADOS */
+.results-count {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 16px;
+}
+
+.results-count span {
+    font-weight: 600;
+    color: #e63973;
+}
+
+/* PRODUCTOS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(230, 57, 115, 0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.price {
+    font-weight: 700;
+    font-size: 18px;
+    margin: 10px 0;
+    color: #e63973;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #e63973;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.btn:hover {
+    background: #c2185b;
+}
+
+/* MENSAJE SIN RESULTADOS */
+.no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 50px;
+    background: #f8f8f8;
+    border-radius: 20px;
+    color: #666;
+}
+
+.no-results i {
+    font-size: 50px;
+    color: #e63973;
+    margin-bottom: 20px;
+}
+
+.no-results h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.no-results p {
+    font-size: 16px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #ff8fab;
+    color: #fff;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .wrapper {
+        padding: 20px;
+    }
+    
+    .hero h1 {
+        font-size: 28px;
+    }
+    
+    .products {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    
+    .search-box {
+        flex-direction: column;
+    }
+    
+    .search-btn {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .cart-box {
+        width: 100%;
+    }
+    
+    .cart {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .hero {
+        padding: 30px 20px;
+    }
+    
+    .hero h1 {
+        font-size: 24px;
+    }
+    
+    .back-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+}
+
+/* MODAL DE IMAGEN */
+#imageModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#imageModal img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 10px;
+    transition: opacity 0.3s ease;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+#imageModal:hover .prev,
+#imageModal:hover .next {
+    opacity: 1;
+}
+
+.prev {
+    left: 60px;
+}
+
+.next {
+    right: 60px;
+}
+
+.prev:hover, .next:hover {
+    background: white;
+    color: black;
+    transform: translateY(-50%) scale(1.1);
+}
+
+#imageModal .close {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    font-size: 22px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#imageModal .close:hover {
+    background: white;
+    color: black;
+    transform: scale(1.1);
+}
+
+.indicators {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.indicators span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.indicators span.active {
+    background: white;
+    transform: scale(1.2);
+}
+
+/* MODAL DE PRODUCTO */
+.product-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.product-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+}
+
+.product-content img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.close-product {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.close-product:hover {
+    color: #e63973;
+}
+</style>
+</head>
+<body>
+
+<!-- Botón volver a categorías -->
+<div class="back-button">
+    <a href="categorias.html" class="back-btn">
+        ← Atrás
+    </a>
+</div>
+
+<div class="wrapper">
+    <header>
+        <div class="logo">J&M STORE</div>
+        <div class="cart-box">
+            <div class="cart" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span> | $<span id="cart-total">0</span>
+            </div>
+            <div class="cart-dropdown" id="cart-dropdown">
+                <div id="cart-items"></div>
+                <hr>
+                <strong>Total: $<span id="dropdown-total">0</span></strong>
+                <button class="btn" style="width:100%;margin-top:10px;" onclick="openCheckout()">Finalizar compra</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BUSCADOR -->
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar productos de hogar..." autocomplete="off">
+            <button class="search-btn" onclick="searchProducts()">
+                <i class="fas fa-search"></i> Buscar
+            </button>
+        </div>
+        <div id="resultsCount" class="results-count">
+            Mostrando <span id="visibleCount">113</span> de <span id="totalCount">113</span> productos
+        </div>
+    </div>
+
+    <div class="hero">
+        <h1>🏠 Categoría Hogar</h1>
+        <p>Organizadores, muebles, cocina y todo para tu espacio</p>
+    </div>
+
+    <div id="product-container">
+        <div class="section" data-category="Hogar">
+            <h2>Todos los productos de Hogar</h2>
+            <div class="products" id="productos-hogar">
+                <!-- Producto 1 -->
+                <div class="card" data-name="Closet Armario Esquinero" data-price="89900" data-description="Almacenamiento multifuncional: el clóset consta de 2 estantes pequeños y 6 estantes grandes para clasificar y apilar varias prendas" data-images="closetarmarioesquinero.jpeg">
+                    <img src="closetarmarioesquinero.jpeg" alt="Closet Armario Esquinero" onerror="this.src='https://via.placeholder.com/300x200?text=Closet'">
+                    <h4>Closet Armario Esquinero</h4>
+                    <div class="price">$89.900</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="card" data-name="Organizador cuatro cuerpos en tela" data-price="81200" data-description="Disponible en color negro o gris" data-images="O4C.png">
+                    <img src="O4C.png" alt="Organizador cuatro cuerpos" onerror="this.src='https://via.placeholder.com/300x200?text=Organizador'">
+                    <h4>Organizador cuatro cuerpos</h4>
+                    <div class="price">$81.200</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="card" data-name="Closet armario 88130" data-price="89900" data-description="Organizador de tela 130*45*75 cm" data-images="88130.png">
+                    <img src="88130.png" alt="Closet armario 88130" onerror="this.src='https://via.placeholder.com/300x200?text=Closet'">
+                    <h4>Closet armario 88130</h4>
+                    <div class="price">$89.900</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="card" data-name="Zapatero organizador 9 niveles con forro protector" data-price="49600" data-description="Disponible en color negro o gris 158*60*28cm" data-images="zapatero9niveles.png">
+                    <img src="zapatero9niveles.png" alt="Zapatero 9 niveles" onerror="this.src='https://via.placeholder.com/300x200?text=Zapatero'">
+                    <h4>Zapatero organizador 9 niveles</h4>
+                    <div class="price">$49.600</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 5 -->
+                <div class="card" data-name="Organizador zapatero de 8 niveles con tapa multifuncional" data-price="54250" data-description="Medidas: 135*82*28" data-images="Z8N.png">
+                    <img src="Z8N.png" alt="Zapatero 8 niveles" onerror="this.src='https://via.placeholder.com/300x200?text=Zapatero'">
+                    <h4>Organizador zapatero 8 niveles</h4>
+                    <div class="price">$54.250</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 6 -->
+                <div class="card" data-name="Zapatero organizador 7 niveles con tapa" data-price="54250" data-description="Medidas 128*63*28" data-images="O7N.png">
+                    <img src="O7N.png" alt="Zapatero 7 niveles" onerror="this.src='https://via.placeholder.com/300x200?text=Zapatero'">
+                    <h4>Zapatero organizador 7 niveles</h4>
+                    <div class="price">$54.250</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 7 -->
+                <div class="card" data-name="Organizador zapatero de 6 niveles" data-price="38750" data-description="Ideal para organizar hasta 18 pares de zapatos" data-images="OZ6.png">
+                    <img src="OZ6.png" alt="Zapatero 6 niveles" onerror="this.src='https://via.placeholder.com/300x200?text=Zapatero'">
+                    <h4>Organizador zapatero 6 niveles</h4>
+                    <div class="price">$38.750</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 8 -->
+                <div class="card" data-name="Zapatero pegable de 6 niveles en acrilico" data-price="116250" data-description="Medidas 105*25.5*34.5" data-images="ZP6.png">
+                    <img src="ZP6.png" alt="Zapatero acrílico" onerror="this.src='https://via.placeholder.com/300x200?text=Zapatero'">
+                    <h4>Zapatero pegable acrílico 6 niveles</h4>
+                    <div class="price">$116.250</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 9 -->
+                <div class="card" data-name="Zapatero perchero con 5 estantes y tapa organizador" data-price="65000" data-description="5 estantes y 4 cajones" data-images="png8.png">
+                    <img src="png8.png" alt="Zapatero perchero" onerror="this.src='https://via.placeholder.com/300x200?text=Perchero'">
+                    <h4>Zapatero perchero 5 estantes</h4>
+                    <div class="price">$65.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 10 -->
+                <div class="card" data-name="Perchero zapatero organizado 5 niveles" data-price="46500" data-description="Medidas 60*26*168 cm" data-images="png9.png">
+                    <img src="png9.png" alt="Perchero 5 niveles" onerror="this.src='https://via.placeholder.com/300x200?text=Perchero'">
+                    <h4>Perchero zapatero 5 niveles</h4>
+                    <div class="price">$46.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 11 -->
+                <div class="card" data-name="Zapatero perchero 4 niveles" data-price="38750" data-description="Medidas 60*29*154 cm" data-images="png10.png">
+                    <img src="png10.png" alt="Zapatero 4 niveles" onerror="this.src='https://via.placeholder.com/300x200?text=Perchero'">
+                    <h4>Zapatero perchero 4 niveles</h4>
+                    <div class="price">$38.750</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 12 -->
+                <div class="card" data-name="Tendedero zapatero 3 niveles" data-price="58900" data-description="Medidas 41cm*41cm*188cm" data-images="png11.png">
+                    <img src="png11.png" alt="Tendedero zapatero" onerror="this.src='https://via.placeholder.com/300x200?text=Tendedero'">
+                    <h4>Tendedero zapatero 3 niveles</h4>
+                    <div class="price">$58.900</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 13 -->
+                <div class="card" data-name="Estante organizador multifuncional con un gabinete de lujo" data-price="229400" data-description="Medidas Alto 120 cm, Largo 80cm, Ancho 37 cm" data-images="EOM.jpeg">
+                    <img src="EOM.jpeg" alt="Estante organizador" onerror="this.src='https://via.placeholder.com/300x200?text=Estante'">
+                    <h4>Estante organizador con gabinete</h4>
+                    <div class="price">$229.400</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 14 -->
+                <div class="card" data-name="Esquinero de baño" data-price="52700" data-description="Material metal y plastico medida 26*6*58 cm" data-images="EB.jpeg">
+                    <img src="EB.jpeg" alt="Esquinero de baño" onerror="this.src='https://via.placeholder.com/300x200?text=Esquinero'">
+                    <h4>Esquinero de baño</h4>
+                    <div class="price">$52.700</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 15 -->
+                <div class="card" data-name="Zapatero organizador 8025" data-price="65100" data-description="Preguntar por disponibilidad de color" data-images="png12.png">
+                    <img src="png12.png" alt="Zapatero 8025" onerror="this.src='https://via.placeholder.com/300x200?text=Zapatero'">
+                    <h4>Zapatero organizador 8025</h4>
+                    <div class="price">$65.100</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 16 -->
+                <div class="card" data-name="Mesas decorativas dobles para sala tipo marmol" data-price="248000" data-description="Medidas 70 cm de largo y 50 cm de ancho" data-images="png13.png">
+                    <img src="png13.png" alt="Mesas decorativas" onerror="this.src='https://via.placeholder.com/300x200?text=Mesas'">
+                    <h4>Mesas decorativas dobles tipo mármol</h4>
+                    <div class="price">$248.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 17 -->
+                <div class="card" data-name="Platero escurridor de 2 gabinetes de 85 cm" data-price="186000" data-description="Medidas 85*95*28 cm" data-images="png14.png">
+                    <img src="png14.png" alt="Platero 2 gabinetes" onerror="this.src='https://via.placeholder.com/300x200?text=Platero'">
+                    <h4>Platero escurridor 2 gabinetes 85cm</h4>
+                    <div class="price">$186.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 18 -->
+                <div class="card" data-name="Platero escurridor doble gabinete de 65 cm" data-price="155000" data-description="Medidas 492*65*28 cm" data-images="png15.png">
+                    <img src="png15.png" alt="Platero 65 cm" onerror="this.src='https://via.placeholder.com/300x200?text=Platero'">
+                    <h4>Platero escurridor doble gabinete 65cm</h4>
+                    <div class="price">$155.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 19 -->
+                <div class="card" data-name="Platero escurridor de 1 gabinete" data-price="131750" data-description="Medidas 85*78 cm" data-images="png16.png">
+                    <img src="png16.png" alt="Platero 1 gabinete" onerror="this.src='https://via.placeholder.com/300x200?text=Platero'">
+                    <h4>Platero escurridor 1 gabinete lujo</h4>
+                    <div class="price">$131.750</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 20 -->
+                <div class="card" data-name="Platero escurridor doble nivel sencillo de 65 cm" data-price="108500" data-description="Organizador de cocina multifuncional para lavaplatos" data-images="png17.png">
+                    <img src="png17.png" alt="Platero doble nivel" onerror="this.src='https://via.placeholder.com/300x200?text=Platero'">
+                    <h4>Platero escurridor doble nivel 65cm</h4>
+                    <div class="price">$108.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 21 -->
+                <div class="card" data-name="Platero escurridor de 1 gabinete de lujo 65 cm" data-price="96100" data-description="Medidas: Ancho 65* Alto 78 cm" data-images="png18.png">
+                    <img src="png18.png" alt="Platero lujo 65 cm" onerror="this.src='https://via.placeholder.com/300x200?text=Platero'">
+                    <h4>Platero escurridor 1 gabinete lujo 65cm</h4>
+                    <div class="price">$96.100</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 22 -->
+                <div class="card" data-name="Platero escurridor de 50 cm para cocina integral" data-price="85250" data-description="Organizador de cocina multifuncional para lavaplatos" data-images="png19.png">
+                    <img src="png19.png" alt="Platero 50 cm" onerror="this.src='https://via.placeholder.com/300x200?text=Platero'">
+                    <h4>Platero escurridor 50cm cocina integral</h4>
+                    <div class="price">$85.250</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 23 -->
+                <div class="card" data-name="Escurridor de platos de 3 niveles" data-price="85250" data-description="Con Bandejas Antigoteo – Gran Capacidad y Organización" data-images="png20.png">
+                    <img src="png20.png" alt="Escurridor 3 niveles" onerror="this.src='https://via.placeholder.com/300x200?text=Escurridor'">
+                    <h4>Escurridor de platos 3 niveles</h4>
+                    <div class="price">$85.250</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 24 -->
+                <div class="card" data-name="Escurridor de platos 65 cm platero" data-price="54250" data-description="Su estructura de 2 niveles te permite organizar platos, vasos, cubiertos y utensilios" data-images="png21.png">
+                    <img src="png21.png" alt="Escurridor 65 cm" onerror="this.src='https://via.placeholder.com/300x200?text=Escurridor'">
+                    <h4>Escurridor de platos 65 cm platero</h4>
+                    <div class="price">$54.250</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 25 -->
+                <div class="card" data-name="Organizador de baño multifuncional estante metalico" data-price="65100" data-description="Fabricado en material resistente, fácil de armar" data-images="png22.png">
+                    <img src="png22.png" alt="Organizador baño" onerror="this.src='https://via.placeholder.com/300x200?text=Organizador'">
+                    <h4>Organizador baño multifuncional</h4>
+                    <div class="price">$65.100</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 26 -->
+                <div class="card" data-name="Organizador lavadora multifuncional estante metalico" data-price="69750" data-description="Diseño vertical que se adapta perfectamente sobre la lavadora" data-images="png25.png">
+                    <img src="png25.png" alt="Organizador lavadora" onerror="this.src='https://via.placeholder.com/300x200?text=Organizador'">
+                    <h4>Organizador lavadora multifuncional</h4>
+                    <div class="price">$69.750</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 27 -->
+                <div class="card" data-name="Estante organizador ollas y tapas metalico grande" data-price="65100" data-description="Soporta hasta 50kg. Medidas: Ancho 50cm, Alto 40cm" data-images="png26.png">
+                    <img src="png26.png" alt="Estante ollas grande" onerror="this.src='https://via.placeholder.com/300x200?text=Estante'">
+                    <h4>Estante organizador ollas grande</h4>
+                    <div class="price">$65.100</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 28 -->
+                <div class="card" data-name="Estante organizador de ollas y tapas" data-price="43400" data-description="Rejilla para ollas de 8 compartimentos ajustables" data-images="png27.png">
+                    <img src="png27.png" alt="Organizador ollas" onerror="this.src='https://via.placeholder.com/300x200?text=Organizador'">
+                    <h4>Estante organizador ollas y tapas</h4>
+                    <div class="price">$43.400</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 29 -->
+                <div class="card" data-name="Organizador de utensilios y cuchillos de cocina 40 cm" data-price="23250" data-description="Organizador para cubiertos y utensilios" data-images="png28.png">
+                    <img src="png28.png" alt="Organizador utensilios" onerror="this.src='https://via.placeholder.com/300x200?text=Utensilios'">
+                    <h4>Organizador utensilios cocina 40cm</h4>
+                    <div class="price">$23.250</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 30 -->
+                <div class="card" data-name="Organizador de huevos 3 niveles x 30" data-price="31000" data-description="Organizador para 30 huevos" data-images="png30.jpeg">
+                    <img src="png30.jpeg" alt="Organizador huevos" onerror="this.src='https://via.placeholder.com/300x200?text=Huevos'">
+                    <h4>Organizador de huevos 3 niveles x30</h4>
+                    <div class="price">$31.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 31 -->
+                <div class="card" data-name="Organizador dispensador de huevo tipo Zic Zac" data-price="29450" data-description="Dispensador de huevos tipo zig zag" data-images="png31.png">
+                    <img src="png31.png" alt="Dispensador huevos" onerror="this.src='https://via.placeholder.com/300x200?text=Dispensador'">
+                    <h4>Dispensador de huevos Zic Zac</h4>
+                    <div class="price">$29.450</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 32 -->
+                <div class="card" data-name="Organizador x 3 de ropa interior" data-price="27900" data-description="Set de 3 organizadores de tela" data-images="png32.png">
+                    <img src="png32.png" alt="Organizador ropa interior" onerror="this.src='https://via.placeholder.com/300x200?text=Ropa+Interior'">
+                    <h4>Organizador x3 ropa interior</h4>
+                    <div class="price">$27.900</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 33 -->
+                <div class="card" data-name="Juego de cubiertos en acero x 24 piezas" data-price="116250" data-description="Disponible en dorado, plateado y oro rosa" data-images="png33.png">
+                    <img src="png33.png" alt="Cubiertos 24 piezas" onerror="this.src='https://via.placeholder.com/300x200?text=Cubiertos'">
+                    <h4>Juego cubiertos acero 24pz</h4>
+                    <div class="price">$116.250</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 34 -->
+                <div class="card" data-name="Set de cubiertos premium x 24 piezas en acero tipo piña" data-price="125700" data-description="Incluye estuche en forma de piña" data-images="png34.png">
+                    <img src="png34.png" alt="Cubiertos piña" onerror="this.src='https://via.placeholder.com/300x200?text=Cubiertos'">
+                    <h4>Set cubiertos premium tipo piña</h4>
+                    <div class="price">$125.700</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 35 -->
+                <div class="card" data-name="Utensilios de cocina 19 piezas" data-price="95500" data-description="Set completo de utensilios de cocina" data-images="png35.png">
+                    <img src="png35.png" alt="Utensilios 19 piezas" onerror="this.src='https://via.placeholder.com/300x200?text=Utensilios'">
+                    <h4>Utensilios cocina 19 piezas</h4>
+                    <div class="price">$95.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 36 -->
+                <div class="card" data-name="Utensilios de cocina de 12 piezas" data-price="45500" data-description="Set básico de utensilios" data-images="png36.png">
+                    <img src="png36.png" alt="Utensilios 12 piezas" onerror="this.src='https://via.placeholder.com/300x200?text=Utensilios'">
+                    <h4>Utensilios cocina 12 piezas</h4>
+                    <div class="price">$45.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 37 -->
+                <div class="card" data-name="Recipiente multifuncional de cocina" data-price="37200" data-description="Recipiente versátil para cocina" data-images="png37.png">
+                    <img src="png37.png" alt="Recipiente multifuncional" onerror="this.src='https://via.placeholder.com/300x200?text=Recipiente'">
+                    <h4>Recipiente multifuncional</h4>
+                    <div class="price">$37.200</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 38 -->
+                <div class="card" data-name="Afilador de cuchillo EDGE" data-price="26350" data-description="Afilador profesional de cuchillos" data-images="png38.png">
+                    <img src="png38.png" alt="Afilador EDGE" onerror="this.src='https://via.placeholder.com/300x200?text=Afilador'">
+                    <h4>Afilador de cuchillos EDGE</h4>
+                    <div class="price">$26.350</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 39 -->
+                <div class="card" data-name="Navaja cuchillo multifuncional mango plastico" data-price="17050" data-description="Navaja multiusos con mango de plástico" data-images="png39.png">
+                    <img src="png39.png" alt="Navaja multifuncional" onerror="this.src='https://via.placeholder.com/300x200?text=Navaja'">
+                    <h4>Navaja multifuncional</h4>
+                    <div class="price">$17.050</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 40 -->
+                <div class="card" data-name="Navaja multifuncional mango en madera daga" data-price="32500" data-description="Cuchillo de precisión con mango de madera" data-images="navaja1.jpeg,navaja2.jpeg">
+                    <img src="navaja1.jpeg" alt="Navaja madera" onerror="this.src='https://via.placeholder.com/300x200?text=Navaja+Madera'">
+                    <h4>Navaja multifuncional mango madera</h4>
+                    <div class="price">$32.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 41 -->
+                <div class="card" data-name="Bascula digital de cocina" data-price="25000" data-description="Báscula digital para cocina con pilas incluidas" data-images="png40.png">
+                    <img src="png40.png" alt="Báscula digital" onerror="this.src='https://via.placeholder.com/300x200?text=Báscula'">
+                    <h4>Báscula digital cocina</h4>
+                    <div class="price">$25.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 42 -->
+                <div class="card" data-name="Bascula digital de pilas" data-price="31000" data-description="Báscula portátil de vidrio templado" data-images="png41.png">
+                    <img src="png41.png" alt="Báscula pilas" onerror="this.src='https://via.placeholder.com/300x200?text=Báscula'">
+                    <h4>Báscula digital de pilas</h4>
+                    <div class="price">$31.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 43 -->
+                <div class="card" data-name="Bascula digital recargable" data-price="38750" data-description="Báscula digital con batería recargable" data-images="png41.png">
+                    <img src="png41.png" alt="Báscula recargable" onerror="this.src='https://via.placeholder.com/300x200?text=Báscula'">
+                    <h4>Báscula digital recargable</h4>
+                    <div class="price">$38.750</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 44 -->
+                <div class="card" data-name="Gramera digital" data-price="17050" data-description="Gramera digital de 500 gramos de precisión" data-images="png42.png">
+                    <img src="png42.png" alt="Gramera digital" onerror="this.src='https://via.placeholder.com/300x200?text=Gramera'">
+                    <h4>Gramera digital 500g</h4>
+                    <div class="price">$17.050</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 45 -->
+                <div class="card" data-name="lonchera termica de cuatro recipientes" data-price="83700" data-description="Lonchera térmica con 4 recipientes" data-images="png43.png">
+                    <img src="png43.png" alt="Lonchera térmica" onerror="this.src='https://via.placeholder.com/300x200?text=Lonchera'">
+                    <h4>Lonchera térmica 4 recipientes</h4>
+                    <div class="price">$83.700</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 46 -->
+                <div class="card" data-name="lonchera electrica cuatro lunch" data-price="85000" data-description="Lonchera eléctrica para 4 almuerzos" data-images="lonchera.jpeg">
+                    <img src="lonchera.jpeg" alt="Lonchera eléctrica" onerror="this.src='https://via.placeholder.com/300x200?text=Lonchera'">
+                    <h4>Lonchera eléctrica 4 lunch</h4>
+                    <div class="price">$85.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 47 -->
+                <div class="card" data-name="Picatodo cortador de vegetales 16 piezas" data-price="37200" data-description="Cortador de vegetales de 16 piezas" data-images="png45.png">
+                    <img src="png45.png" alt="Picatodo vegetales" onerror="this.src='https://via.placeholder.com/300x200?text=Picatodo'">
+                    <h4>Picatodo vegetales 16 piezas</h4>
+                    <div class="price">$37.200</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 48 -->
+                <div class="card" data-name="Picador rayador verduras 14 piezas" data-price="32550" data-description="Picador y rayador de verduras 14 piezas" data-images="png46.png">
+                    <img src="png46.png" alt="Picador verduras" onerror="this.src='https://via.placeholder.com/300x200?text=Picador'">
+                    <h4>Picador rayador verduras 14pz</h4>
+                    <div class="price">$32.550</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 49 -->
+                <div class="card" data-name="Picador de carne y verduras 2 L" data-price="77500" data-description="Procesador de alimentos 400W con capacidad de 2L" data-images="png47.png">
+                    <img src="png47.png" alt="Picador eléctrico" onerror="this.src='https://via.placeholder.com/300x200?text=Picador'">
+                    <h4>Picador eléctrico carne/verduras 2L</h4>
+                    <div class="price">$77.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 50 -->
+                <div class="card" data-name="Juego de ollas 13 piezas Hoffman acero quirúrgico" data-price="455000" data-description="Juego de ollas 13 piezas en acero quirúrgico" data-images="png48.png">
+                    <img src="png48.png" alt="Ollas Hoffman" onerror="this.src='https://via.placeholder.com/300x200?text=Ollas'">
+                    <h4>Juego ollas Hoffman 13pz</h4>
+                    <div class="price">$455.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 51 -->
+                <div class="card" data-name="Juego de ollas 12 piezas Hoffman acero quirúrgico" data-price="385000" data-description="Juego de ollas 12 piezas en acero quirúrgico" data-images="png49.png">
+                    <img src="png49.png" alt="Ollas Hoffman" onerror="this.src='https://via.placeholder.com/300x200?text=Ollas'">
+                    <h4>Juego ollas Hoffman 12pz</h4>
+                    <div class="price">$385.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 52 -->
+                <div class="card" data-name="Prensa francesa" data-price="29450" data-description="Prensa francesa 800ml en vidrio para café" data-images="png50.png">
+                    <img src="png50.png" alt="Prensa francesa" onerror="this.src='https://via.placeholder.com/300x200?text=Prensa'">
+                    <h4>Prensa francesa 800ml</h4>
+                    <div class="price">$29.450</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 53 -->
+                <div class="card" data-name="Olla freidora japonesa 3.4 litros" data-price="96100" data-description="Freidora japonesa con termómetro, capacidad 3.4L" data-images="png51.png">
+                    <img src="png51.png" alt="Freidora japonesa" onerror="this.src='https://via.placeholder.com/300x200?text=Freidora'">
+                    <h4>Olla freidora japonesa 3.4L</h4>
+                    <div class="price">$96.100</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 54 -->
+                <div class="card" data-name="Freidora de aire 10 litros con accesorios" data-price="279000" data-description="Freidora de aire 10L con accesorios incluidos" data-images="png52.png">
+                    <img src="png52.png" alt="Freidora de aire" onerror="this.src='https://via.placeholder.com/300x200?text=Freidora'">
+                    <h4>Freidora de aire 10L con accesorios</h4>
+                    <div class="price">$279.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 55 -->
+                <div class="card" data-name="Freidora de aire 8 litros Air frier" data-price="255750" data-description="Freidora de aire 8L sin aceite" data-images="png53.jpeg">
+                    <img src="png53.jpeg" alt="Air fryer" onerror="this.src='https://via.placeholder.com/300x200?text=Air+Fryer'">
+                    <h4>Freidora de aire 8L Air fryer</h4>
+                    <div class="price">$255.750</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 56 -->
+                <div class="card" data-name="Silicona freidor de aire unidad" data-price="12400" data-description="Base de silicona para freidora de aire" data-images="png53.png">
+                    <img src="png53.png" alt="Silicona air fryer" onerror="this.src='https://via.placeholder.com/300x200?text=Silicona'">
+                    <h4>Silicona para freidora de aire</h4>
+                    <div class="price">$12.400</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 57 -->
+                <div class="card" data-name="licuadora portatil gym" data-price="93000" data-description="Licuadora portátil recargable para batidos de proteína" data-images="png54.png">
+                    <img src="png54.png" alt="Licuadora portátil" onerror="this.src='https://via.placeholder.com/300x200?text=Licuadora'">
+                    <h4>Licuadora portátil gym</h4>
+                    <div class="price">$93.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 58 -->
+                <div class="card" data-name="licuadora portatil doble vaso" data-price="40300" data-description="Licuadora portátil con doble vaso recargable USB" data-images="png55.png,png55.jpeg">
+                    <img src="png55.png" alt="Licuadora doble vaso" onerror="this.src='https://via.placeholder.com/300x200?text=Licuadora'">
+                    <h4>Licuadora portátil doble vaso</h4>
+                    <div class="price">$40.300</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 59 -->
+                <div class="card" data-name="Licuadora personal portátil" data-price="24800" data-description="Licuadora personal portátil recargable" data-images="png56.png">
+                    <img src="png56.png" alt="Licuadora personal" onerror="this.src='https://via.placeholder.com/300x200?text=Licuadora'">
+                    <h4>Licuadora personal portátil</h4>
+                    <div class="price">$24.800</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 60 -->
+                <div class="card" data-name="Mini plancha para ropa portatil" data-price="39900" data-description="Mini plancha a vapor portátil para ropa" data-images="png57.png">
+                    <img src="png57.png" alt="Mini plancha" onerror="this.src='https://via.placeholder.com/300x200?text=Plancha'">
+                    <h4>Mini plancha ropa portátil</h4>
+                    <div class="price">$39.900</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 61 -->
+                <div class="card" data-name="Plancha a vapor de ropa toby" data-price="45000" data-description="Plancha a vapor para ropa marca Toby" data-images="png58.jpeg">
+                    <img src="png58.jpeg" alt="Plancha vapor" onerror="this.src='https://via.placeholder.com/300x200?text=Plancha'">
+                    <h4>Plancha a vapor Toby</h4>
+                    <div class="price">$45.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 62 -->
+                <div class="card" data-name="Maquina de donas x7" data-price="68200" data-description="Máquina para hacer donas de 7 huecos, 1000W" data-images="png58.png">
+                    <img src="png58.png" alt="Máquina donas" onerror="this.src='https://via.placeholder.com/300x200?text=Donas'">
+                    <h4>Máquina de donas x7</h4>
+                    <div class="price">$68.200</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 63 -->
+                <div class="card" data-name="Estufa electrica de 2 puestos" data-price="66650" data-description="Estufa eléctrica de 2 puestos" data-images="png59.png">
+                    <img src="png59.png" alt="Estufa eléctrica" onerror="this.src='https://via.placeholder.com/300x200?text=Estufa'">
+                    <h4>Estufa eléctrica 2 puestos</h4>
+                    <div class="price">$66.650</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 64 -->
+                <div class="card" data-name="Estufa electrica de 1 puesto blanca" data-price="38750" data-description="Estufa eléctrica de 1 puesto color blanco" data-images="png60.png">
+                    <img src="png60.png" alt="Estufa 1 puesto" onerror="this.src='https://via.placeholder.com/300x200?text=Estufa'">
+                    <h4>Estufa eléctrica 1 puesto blanca</h4>
+                    <div class="price">$38.750</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 65 -->
+                <div class="card" data-name="Exprimidor de frutas electrico" data-price="52700" data-description="Exprimidor eléctrico recargable USB" data-images="png61.png">
+                    <img src="png61.png" alt="Exprimidor eléctrico" onerror="this.src='https://via.placeholder.com/300x200?text=Exprimidor'">
+                    <h4>Exprimidor eléctrico frutas</h4>
+                    <div class="price">$52.700</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 66 -->
+                <div class="card" data-name="Cepillo 5 en 1 Magic brush" data-price="23250" data-description="Cepillo de limpieza eléctrico 5 en 1" data-images="png62.png">
+                    <img src="png62.png" alt="Magic brush" onerror="this.src='https://via.placeholder.com/300x200?text=Magic+Brush'">
+                    <h4>Cepillo 5 en 1 Magic brush</h4>
+                    <div class="price">$23.250</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 67 -->
+                <div class="card" data-name="Cepillo de dientes electrico x3" data-price="20150" data-description="Set de 3 cepillos eléctricos recargables" data-images="png63.png">
+                    <img src="png63.png" alt="Cepillo eléctrico" onerror="this.src='https://via.placeholder.com/300x200?text=Cepillo'">
+                    <h4>Cepillo dientes eléctrico x3</h4>
+                    <div class="price">$20.150</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 68 -->
+                <div class="card" data-name="Mini maquina de coser SM-202A" data-price="52700" data-description="Mini máquina de coser portátil 110V" data-images="png64.png">
+                    <img src="png64.png" alt="Máquina coser" onerror="this.src='https://via.placeholder.com/300x200?text=Máquina+Coser'">
+                    <h4>Mini máquina coser SM-202A</h4>
+                    <div class="price">$52.700</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 69 -->
+                <div class="card" data-name="Molino electrico para café y granos" data-price="29450" data-description="Molino eléctrico para café y granos" data-images="png65.png">
+                    <img src="png65.png" alt="Molino café" onerror="this.src='https://via.placeholder.com/300x200?text=Molino'">
+                    <h4>Molino eléctrico café y granos</h4>
+                    <div class="price">$29.450</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 70 -->
+                <div class="card" data-name="Batidora electrica de mano" data-price="37200" data-description="Batidora eléctrica de mano 260W 7 velocidades" data-images="png66.png">
+                    <img src="png66.png" alt="Batidora mano" onerror="this.src='https://via.placeholder.com/300x200?text=Batidora'">
+                    <h4>Batidora eléctrica de mano</h4>
+                    <div class="price">$37.200</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 71 -->
+                <div class="card" data-name="Mini wafflera redonda" data-price="38750" data-description="Mini wafflera redonda" data-images="png67.png">
+                    <img src="png67.png" alt="Wafflera redonda" onerror="this.src='https://via.placeholder.com/300x200?text=Wafflera'">
+                    <h4>Mini wafflera redonda</h4>
+                    <div class="price">$38.750</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 72 -->
+                <div class="card" data-name="Mini wafflera de Micky Mouse" data-price="38750" data-description="Mini wafflera con forma de Mickey Mouse" data-images="png68.png">
+                    <img src="png68.png" alt="Wafflera Mickey" onerror="this.src='https://via.placeholder.com/300x200?text=Mickey'">
+                    <h4>Mini wafflera Mickey Mouse</h4>
+                    <div class="price">$38.750</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 73 -->
+                <div class="card" data-name="Fundidora de chocolate" data-price="52700" data-description="Fuente de chocolate 2 en 1 para derretir" data-images="png69.png,png69.jpeg">
+                    <img src="png69.png" alt="Fundidora chocolate" onerror="this.src='https://via.placeholder.com/300x200?text=Chocolate'">
+                    <h4>Fundidora de chocolate</h4>
+                    <div class="price">$52.700</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 74 -->
+                <div class="card" data-name="Ventilador recargable con luz" data-price="34100" data-description="Ventilador recargable con luz LED 3 velocidades" data-images="png70.png,png70.jpeg">
+                    <img src="png70.png" alt="Ventilador recargable" onerror="this.src='https://via.placeholder.com/300x200?text=Ventilador'">
+                    <h4>Ventilador recargable con luz</h4>
+                    <div class="price">$34.100</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 75 -->
+                <div class="card" data-name="Fuente de chocolate" data-price="62000" data-description="Fuente de chocolate 3 niveles 45W" data-images="png71.png">
+                    <img src="png71.png" alt="Fuente chocolate" onerror="this.src='https://via.placeholder.com/300x200?text=Fuente'">
+                    <h4>Fuente de chocolate 3 niveles</h4>
+                    <div class="price">$62.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 76 -->
+                <div class="card" data-name="Hervidora Scarlet 8 litros" data-price="52700" data-description="Hervidor eléctrico Scarlet 8 litros 1500W" data-images="png73.png,png73.jpeg">
+                    <img src="png73.png" alt="Hervidora Scarlet" onerror="this.src='https://via.placeholder.com/300x200?text=Hervidora'">
+                    <h4>Hervidora Scarlet 8 litros</h4>
+                    <div class="price">$52.700</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 77 -->
+                <div class="card" data-name="Hervidor de agua tetera raf 2 litros original" data-price="55000" data-description="Tetera eléctrica 2L con apagado automático" data-images="hervidora1.jpeg,hervidora2.jpeg,hervidora3.jpeg">
+                    <img src="hervidora1.jpeg" alt="Hervidor agua" onerror="this.src='https://via.placeholder.com/300x200?text=Hervidor'">
+                    <h4>Hervidor agua tetera 2L</h4>
+                    <div class="price">$55.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 78 -->
+                <div class="card" data-name="Máquina mini cupcakes antiadherente" data-price="131750" data-description="Máquina para hacer mini cupcakes antiadherente" data-images="mmca1.jpeg,mmca2.jpeg">
+                    <img src="mmca1.jpeg" alt="Máquina cupcakes" onerror="this.src='https://via.placeholder.com/300x200?text=Cupcakes'">
+                    <h4>Máquina mini cupcakes</h4>
+                    <div class="price">$131.750</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 79 -->
+                <div class="card" data-name="Afilador electrico pilas" data-price="21700" data-description="Afilador eléctrico a pilas" data-images="AF1.jpeg,AF2.jpeg">
+                    <img src="AF1.jpeg" alt="Afilador eléctrico" onerror="this.src='https://via.placeholder.com/300x200?text=Afilador'">
+                    <h4>Afilador eléctrico pilas</h4>
+                    <div class="price">$21.700</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 80 -->
+                <div class="card" data-name="ventilador con humidificador" data-price="54250" data-description="Ventilador con humidificador USB" data-images="ventilador.jpeg">
+                    <img src="ventilador.jpeg" alt="Ventilador humidificador" onerror="this.src='https://via.placeholder.com/300x200?text=Ventilador'">
+                    <h4>Ventilador con humidificador</h4>
+                    <div class="price">$54.250</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 81 -->
+                <div class="card" data-name="Aire Acondicionado x 2 Artic Air" data-price="41850" data-description="Enfriador evaporativo portátil" data-images="air1.jpeg,air2.jpeg">
+                    <img src="air1.jpeg" alt="Artic Air" onerror="this.src='https://via.placeholder.com/300x200?text=Artic+Air'">
+                    <h4>Aire Acondicionado Artic Air x2</h4>
+                    <div class="price">$41.850</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 82 -->
+                <div class="card" data-name="Tapete absorbente baño cocina" data-price="22000" data-description="Tapete absorbente para baño y cocina" data-images="tapete1.jpeg,tapete2.jpeg,tapete3.jpeg,tapete4.jpeg">
+                    <img src="tapete1.jpeg" alt="Tapete absorbente" onerror="this.src='https://via.placeholder.com/300x200?text=Tapete'">
+                    <h4>Tapete absorbente baño/cocina</h4>
+                    <div class="price">$22.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 83 -->
+                <div class="card" data-name="Dispensador de granos giratorio 6 compartimientos" data-price="111600" data-description="Dispensador giratorio 360° de 6 compartimientos 7L" data-images="dispensador1.jpeg,dispensador2.jpeg">
+                    <img src="dispensador1.jpeg" alt="Dispensador granos" onerror="this.src='https://via.placeholder.com/300x200?text=Dispensador'">
+                    <h4>Dispensador granos giratorio 6 compart.</h4>
+                    <div class="price">$111.600</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 84 -->
+                <div class="card" data-name="Cepillo baño multiusos" data-price="18000" data-description="Cepillo de baño de doble cara con mango extendido" data-images="cepillo1.jpeg,cepillo2.jpeg,cepillo3.jpeg,cepillo4.jpeg">
+                    <img src="cepillo1.jpeg" alt="Cepillo baño" onerror="this.src='https://via.placeholder.com/300x200?text=Cepillo'">
+                    <h4>Cepillo baño multiusos</h4>
+                    <div class="price">$18.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 85 -->
+                <div class="card" data-name="Dispensador de Jabón Shampoo baño x 3" data-price="89900" data-description="Dispensador 3 en 1 para baño" data-images="dispensador11.jpeg,dispensador22.jpeg,dispensador3.jpeg,dispensador4.jpeg">
+                    <img src="dispensador11.jpeg" alt="Dispensador jabón" onerror="this.src='https://via.placeholder.com/300x200?text=Dispensador'">
+                    <h4>Dispensador jabón/shampoo x3</h4>
+                    <div class="price">$89.900</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 86 -->
+                <div class="card" data-name="Batidor espumador 2 en 1 recargable" data-price="24800" data-description="Batidor espumador eléctrico recargable" data-images="batidorespumador1.jpeg">
+                    <img src="batidorespumador1.jpeg" alt="Batidor espumador" onerror="this.src='https://via.placeholder.com/300x200?text=Batidor'">
+                    <h4>Batidor espumador 2 en 1 recargable</h4>
+                    <div class="price">$24.800</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 87 -->
+                <div class="card" data-name="Dispensador aceite con brocha 350 ml" data-price="25000" data-description="Dispensador de aceite con brocha 350ml" data-images="dispensadoraceiteconbrocha.jpeg">
+                    <img src="dispensadoraceiteconbrocha.jpeg" alt="Dispensador aceite" onerror="this.src='https://via.placeholder.com/300x200?text=Aceite'">
+                    <h4>Dispensador aceite con brocha 350ml</h4>
+                    <div class="price">$25.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 88 -->
+                <div class="card" data-name="Cepillo Limpiador Zapatos" data-price="25000" data-description="Cepillo limpiador de zapatos" data-images="png74.png">
+                    <img src="png74.png" alt="Cepillo zapatos" onerror="this.src='https://via.placeholder.com/300x200?text=Cepillo'">
+                    <h4>Cepillo limpiador zapatos</h4>
+                    <div class="price">$25.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 89 -->
+                <div class="card" data-name="Cesta de ropa sucia x 3 (58x68)" data-price="47500" data-description="Cesta clasificadora de ropa 3 secciones" data-images="png76.png">
+                    <img src="png76.png" alt="Cesta ropa" onerror="this.src='https://via.placeholder.com/300x200?text=Cesta'">
+                    <h4>Cesta ropa sucia x3 secciones</h4>
+                    <div class="price">$47.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 90 -->
+                <div class="card" data-name="Filtro Purificador De Agua 14 Litros" data-price="128500" data-description="Filtro purificador de agua 14 litros" data-images="filtro-purificador-agua-1.jpeg,filtro-purificador-agua-2.jpeg,filtro-purificador-agua-3.jpeg">
+                    <img src="filtro-purificador-agua-1.jpeg" alt="Purificador agua" onerror="this.src='https://via.placeholder.com/300x200?text=Purificador'">
+                    <h4>Filtro purificador agua 14L</h4>
+                    <div class="price">$128.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 91 -->
+                <div class="card" data-name="Hielera Con Luz Y Parlante 7 Litros Ancha" data-price="85250" data-description="Hielera con luz LED y parlante Bluetooth 7L" data-images="hielera-luz-parlante-ancha.jpeg">
+                    <img src="hielera-luz-parlante-ancha.jpeg" alt="Hielera parlante" onerror="this.src='https://via.placeholder.com/300x200?text=Hielera'">
+                    <h4>Hielera con luz y parlante 7L ancha</h4>
+                    <div class="price">$85.250</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 92 -->
+                <div class="card" data-name="Hielera Con Luz Y Parlante Bluetooth 7 Litros Alta" data-price="96100" data-description="Hielera con parlante Bluetooth y luz LED 7L" data-images="hielera-luz-parlante-alta.jpeg,hielera-luz-parlante-alta1.jpeg,hielera-luz-parlante-alta2.jpeg">
+                    <img src="hielera-luz-parlante-alta.jpeg" alt="Hielera parlante alta" onerror="this.src='https://via.placeholder.com/300x200?text=Hielera'">
+                    <h4>Hielera con luz y parlante 7L alta</h4>
+                    <div class="price">$96.100</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 93 -->
+                <div class="card" data-name="Tapete Peludo Grande" data-price="108500" data-description="Tapete peludo grande 200x150cm" data-images="tapete-peludo-grande.jpeg">
+                    <img src="tapete-peludo-grande.jpeg" alt="Tapete peludo" onerror="this.src='https://via.placeholder.com/300x200?text=Tapete'">
+                    <h4>Tapete peludo grande 200x150cm</h4>
+                    <div class="price">$108.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 94 -->
+                <div class="card" data-name="Palanca Levanta Muebles Capacidad Hasta 220 Lbs" data-price="35000" data-description="Palanca para levantar muebles hasta 220lbs" data-images="palanca-levanta-muebles.jpeg,palanca-levanta-muebles2.jpeg">
+                    <img src="palanca-levanta-muebles.jpeg" alt="Palanca muebles" onerror="this.src='https://via.placeholder.com/300x200?text=Palanca'">
+                    <h4>Palanca levanta muebles 220lbs</h4>
+                    <div class="price">$35.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 95 -->
+                <div class="card" data-name="Almohada Cojín Ergonómica Microairbeads" data-price="34100" data-description="Almohada ergonómica con microesferas" data-images="almohada-ergonomica-microairbeads.jpeg,almohada-ergonomica-microairbeads2.jpeg,almohada-ergonomica-microairbeads3.jpeg">
+                    <img src="almohada-ergonomica-microairbeads.jpeg" alt="Almohada ergonómica" onerror="this.src='https://via.placeholder.com/300x200?text=Almohada'">
+                    <h4>Almohada ergonómica Microairbeads</h4>
+                    <div class="price">$34.100</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 96 -->
+                <div class="card" data-name="Termo Motivacional Trio" data-price="27900" data-description="Set de 3 termos motivacionales 2000+750+300ml" data-images="termo-motivacional-trio1.jpeg,termo-motivacional-trio2.jpeg">
+                    <img src="termo-motivacional-trio1.jpeg" alt="Termos trio" onerror="this.src='https://via.placeholder.com/300x200?text=Termos'">
+                    <h4>Termo motivacional trio</h4>
+                    <div class="price">$27.900</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 97 -->
+                <div class="card" data-name="Termo para Gym Trípode" data-price="57350" data-description="Termo con soporte magnético para celular" data-images="termo-motivacional-tripode1.jpeg,termo-motivacional-tripode2.jpeg,termo-motivacional-tripode3.jpeg">
+                    <img src="termo-motivacional-tripode1.jpeg" alt="Termo trípode" onerror="this.src='https://via.placeholder.com/300x200?text=Termo'">
+                    <h4>Termo gym con trípode</h4>
+                    <div class="price">$57.350</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 98 -->
+                <div class="card" data-name="Termo Stanley 1.9 Litros 64 Onzas Vaso" data-price="89500" data-description="Vaso térmico Stanley 64oz 1.9L" data-images="termo-stanley-1.jpeg,termo-stanley-2.jpeg,termo-stanley-3.jpeg,termo-stanley-4.jpeg">
+                    <img src="termo-stanley-1.jpeg" alt="Termo Stanley" onerror="this.src='https://via.placeholder.com/300x200?text=Stanley'">
+                    <h4>Termo Stanley 1.9L 64oz</h4>
+                    <div class="price">$89.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 99 -->
+                <div class="card" data-name="Termo Vacum con Pocillos" data-price="24800" data-description="Termo al vacío con pocillos" data-images="termo-vacum-pocillos1.jpeg,termo-vacum-pocillos2.jpeg">
+                    <img src="termo-vacum-pocillos1.jpeg" alt="Termo vacum" onerror="this.src='https://via.placeholder.com/300x200?text=Termo'">
+                    <h4>Termo vacum con pocillos</h4>
+                    <div class="price">$24.800</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 100 -->
+                <div class="card" data-name="Máquina de Crispetas" data-price="52700" data-description="Máquina automática de palomitas" data-images="png79.png">
+                    <img src="png79.png" alt="Máquina crispetas" onerror="this.src='https://via.placeholder.com/300x200?text=Crispetas'">
+                    <h4>Máquina de crispetas</h4>
+                    <div class="price">$52.700</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 101 -->
+                <div class="card" data-name="Encendedor Eléctrico Recargable" data-price="15500" data-description="Encendedor eléctrico para estufa recargable" data-images="encendedor-electrico.jpeg">
+                    <img src="encendedor-electrico.jpeg" alt="Encendedor eléctrico" onerror="this.src='https://via.placeholder.com/300x200?text=Encendedor'">
+                    <h4>Encendedor eléctrico recargable</h4>
+                    <div class="price">$15.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 102 -->
+                <div class="card" data-name="Humidificador de Flores" data-price="32550" data-description="Humidificador con flores eternas y luz nocturna" data-images="humidificador-flores1.jpeg,humidificador-flores2.jpeg">
+                    <img src="humidificador-flores1.jpeg" alt="Humidificador flores" onerror="this.src='https://via.placeholder.com/300x200?text=Humidificador'">
+                    <h4>Humidificador de flores</h4>
+                    <div class="price">$32.550</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 103 -->
+                <div class="card" data-name="Humidificador Difusor Antigravedad" data-price="77500" data-description="Humidificador difusor antigravedad con pantalla" data-images="humidificador-antigravedad1.jpeg,humidificador-antigravedad2.jpeg,humidificador-antigravedad3.jpeg,humidificador-antigravedad4.jpeg">
+                    <img src="humidificador-antigravedad1.jpeg" alt="Humidificador antigravedad" onerror="this.src='https://via.placeholder.com/300x200?text=Antigravedad'">
+                    <h4>Humidificador difusor antigravedad</h4>
+                    <div class="price">$77.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 104 -->
+                <div class="card" data-name="Humidificador Difusor Nave Espacial" data-price="40300" data-description="Humidificador con forma de nave espacial" data-images="humidificador-nave-espacial1.jpeg,humidificador-nave-espacial2.jpeg,humidificador-nave-espacial3.jpeg">
+                    <img src="humidificador-nave-espacial1.jpeg" alt="Humidificador nave" onerror="this.src='https://via.placeholder.com/300x200?text=Nave'">
+                    <h4>Humidificador nave espacial</h4>
+                    <div class="price">$40.300</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 105 -->
+                <div class="card" data-name="Lámpara Humidificador Luna" data-price="40300" data-description="Lámpara humidificador con forma de luna" data-images="lampara-humidificador-luna1.jpeg,lampara-humidificador-luna2.jpeg">
+                    <img src="lampara-humidificador-luna1.jpeg" alt="Lámpara luna" onerror="this.src='https://via.placeholder.com/300x200?text=Luna'">
+                    <h4>Lámpara humidificador luna</h4>
+                    <div class="price">$40.300</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 106 -->
+                <div class="card" data-name="Lámpara Adhesiva Mata Mosquitos" data-price="38500" data-description="Lámpara adhesiva mata mosquitos LED UV" data-images="lampara-adhesiva-mosquitos.jpeg">
+                    <img src="lampara-adhesiva-mosquitos.jpeg" alt="Lámpara mata mosquitos" onerror="this.src='https://via.placeholder.com/300x200?text=Mosquitos'">
+                    <h4>Lámpara adhesiva mata mosquitos</h4>
+                    <div class="price">$38.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 107 -->
+                <div class="card" data-name="Lámpara Matamosquitos Zancudos Pequeña" data-price="24800" data-description="Lámpara antimosquitos pequeña 6W" data-images="lampara-matamosquitos-peq.jpeg">
+                    <img src="lampara-matamosquitos-peq.jpeg" alt="Lámpara antimosquitos" onerror="this.src='https://via.placeholder.com/300x200?text=Antimosquitos'">
+                    <h4>Lámpara matamosquitos pequeña</h4>
+                    <div class="price">$24.800</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 108 -->
+                <div class="card" data-name="Raqueta Matamosquitos Recargable Lámpara UV" data-price="43400" data-description="Raqueta eléctrica matamosquitos recargable" data-images="raqueta-matamosquitos.jpeg">
+                    <img src="raqueta-matamosquitos.jpeg" alt="Raqueta matamosquitos" onerror="this.src='https://via.placeholder.com/300x200?text=Raqueta'">
+                    <h4>Raqueta matamosquitos recargable</h4>
+                    <div class="price">$43.400</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 109 -->
+                <div class="card" data-name="Lámpara Bombillo Recargable JF-008" data-price="32550" data-description="Lámpara bombillo recargable vintage" data-images="lampara-bombillo-jf001.jpeg,lampara-bombillo-jf002.jpeg,lampara-bombillo-jf003.jpeg,lampara-bombillo-jf004.jpg">
+                    <img src="lampara-bombillo-jf001.jpeg" alt="Lámpara bombillo" onerror="this.src='https://via.placeholder.com/300x200?text=Bombillo'">
+                    <h4>Lámpara bombillo recargable JF-008</h4>
+                    <div class="price">$32.550</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 110 -->
+                <div class="card" data-name="Lámpara Cristal Cuadrada Espíritu Santo" data-price="34100" data-description="Lámpara cristal cuadrada 9x7cm" data-images="lampara-espiritu-santo.jpeg">
+                    <img src="lampara-espiritu-santo.jpeg" alt="Lámpara espíritu santo" onerror="this.src='https://via.placeholder.com/300x200?text=Lámpara'">
+                    <h4>Lámpara cristal Espíritu Santo</h4>
+                    <div class="price">$34.100</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 111 -->
+                <div class="card" data-name="Lámpara LED Recargable Imantada T330" data-price="15500" data-description="Lámpara LED recargable con imán 8h autonomía" data-images="lampara-led-t330.jpeg,lampara-led-t331.jpeg">
+                    <img src="lampara-led-t330.jpeg" alt="Lámpara LED imantada" onerror="this.src='https://via.placeholder.com/300x200?text=LED'">
+                    <h4>Lámpara LED recargable imantada T330</h4>
+                    <div class="price">$15.500</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 112 -->
+                <div class="card" data-name="Lámpara Parlante Medusa Bluetooth" data-price="93000" data-description="Lámpara con parlante Bluetooth forma medusa" data-images="lampara-parlante-medusa1.jpeg,lampara-parlante-medusa2.jpeg,lampara-parlante-medusa3.jpeg">
+                    <img src="lampara-parlante-medusa1.jpeg" alt="Lámpara medusa" onerror="this.src='https://via.placeholder.com/300x200?text=Medusa'">
+                    <h4>Lámpara parlante medusa Bluetooth</h4>
+                    <div class="price">$93.000</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+
+                <!-- Producto 113 -->
+                <div class="card" data-name="Mini Lámparas Solares Esquineras x4 Luces" data-price="27900" data-description="Set de 4 mini lámparas solares para exteriores" data-images="mini-lamparas-solares-x4.jpeg">
+                    <img src="mini-lamparas-solares-x4.jpeg" alt="Lámparas solares" onerror="this.src='https://via.placeholder.com/300x200?text=Solares'">
+                    <h4>Mini lámparas solares x4</h4>
+                    <div class="price">$27.900</div>
+                    <button class="btn add">Agregar al carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 J&M STORE - Todos los derechos reservados
+    </footer>
+</div>
+
+<!-- MODAL PRODUCTO -->
+<div class="product-modal" id="productModal">
+    <div class="product-content">
+        <span class="close-product">&times;</span>
+        <img id="modal-image" src="" alt="Producto">
+        <h2 id="modal-name"></h2>
+        <p id="modal-description"></p>
+        <p>$<span id="modal-price"></span></p>
+        <button id="modal-add" class="btn">Agregar al carrito</button>
+    </div>
+</div>
+
+<!-- MODAL IMAGEN -->
+<div id="imageModal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <span class="prev">&#10094;</span>
+        <img id="modalImg" src="" alt="Imagen ampliada">
+        <span class="next">&#10095;</span>
+        <div class="indicators"></div>
+    </div>
+</div>
+
+<script>
+// Variables globales
+let cart = [];
+let orderCounter = localStorage.getItem("orderCounter") ? parseInt(localStorage.getItem("orderCounter")) : 1;
+
+// Cargar carrito del localStorage al iniciar
+document.addEventListener("DOMContentLoaded", function() {
+    const savedCart = localStorage.getItem("cart");
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+        updateCart();
+    }
+    
+    // Inicializar eventos
+    initImageModal();
+    initProductModal();
+    initAddToCartButtons();
+    initSearch();
+    
+    // Actualizar contador de resultados
+    updateResultsCount();
+});
+
+// Funciones del carrito
+function updateCart() {
+    let cartCount = 0;
+    let cartTotal = 0;
+    let cartItemsHTML = "";
+
+    cart.forEach((item, index) => {
+        cartCount += item.qty;
+        cartTotal += item.price * item.qty;
+        cartItemsHTML += `
+        <div class="cart-item">
+            ${item.name} x${item.qty}
+            <button onclick="removeItem(${index})">❌</button>
+        </div>`;
+    });
+
+    document.getElementById("cart-count").innerText = cartCount;
+    document.getElementById("cart-total").innerText = cartTotal.toLocaleString();
+    document.getElementById("dropdown-total").innerText = cartTotal.toLocaleString();
+    document.getElementById("cart-items").innerHTML = cartItemsHTML || "Carrito vacío";
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addToCart(name, price) {
+    let existing = cart.find(item => item.name === name);
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({ name, price, qty: 1 });
+    }
+    updateCart();
+    alert(`✅ ${name} agregado al carrito`);
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+window.removeItem = removeItem;
+
+function toggleCart() {
+    let dropdown = document.getElementById("cart-dropdown");
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+window.toggleCart = toggleCart;
+
+// Función de búsqueda
+function initSearch() {
+    const searchInput = document.getElementById('searchInput');
+    
+    searchInput.addEventListener('input', function() {
+        searchProducts();
+    });
+    
+    searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchProducts();
+        }
+    });
+}
+
+function searchProducts() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+    const products = document.querySelectorAll('.card');
+    let visibleCount = 0;
+    
+    products.forEach(product => {
+        const productName = product.dataset.name.toLowerCase();
+        const matches = searchTerm === '' || productName.includes(searchTerm);
+        
+        if (matches) {
+            product.style.display = 'block';
+            visibleCount++;
+        } else {
+            product.style.display = 'none';
+        }
+    });
+    
+    updateResultsCount(visibleCount);
+    
+    // Mostrar mensaje si no hay resultados
+    const productsContainer = document.getElementById('productos-hogar');
+    let noResultsMsg = document.getElementById('noResultsMsg');
+    
+    if (visibleCount === 0 && searchTerm !== '') {
+        if (!noResultsMsg) {
+            noResultsMsg = document.createElement('div');
+            noResultsMsg.id = 'noResultsMsg';
+            noResultsMsg.className = 'no-results';
+            noResultsMsg.innerHTML = `
+                <i class="fas fa-search"></i>
+                <h3>No se encontraron productos</h3>
+                <p>No hay productos que coincidan con "${searchTerm}"</p>
+            `;
+            productsContainer.appendChild(noResultsMsg);
+        }
+    } else if (noResultsMsg) {
+        noResultsMsg.remove();
+    }
+}
+
+function updateResultsCount(visible) {
+    const totalProducts = document.querySelectorAll('.card').length;
+    const visibleProducts = visible !== undefined ? visible : totalProducts;
+    
+    document.getElementById('visibleCount').textContent = visibleProducts;
+    document.getElementById('totalCount').textContent = totalProducts;
+}
+
+// Inicializar botones Agregar al carrito
+function initAddToCartButtons() {
+    document.querySelectorAll(".add").forEach(btn => {
+        btn.addEventListener("click", e => {
+            e.stopPropagation();
+            let card = e.target.closest(".card");
+            let name = card.dataset.name;
+            let price = parseInt(card.dataset.price);
+            addToCart(name, price);
+        });
+    });
+}
+
+// Checkout por WhatsApp
+function openCheckout() {
+    if (cart.length === 0) {
+        alert("Tu carrito está vacío");
+        return;
+    }
+
+    let numero = "573213850020"; // Número de WhatsApp
+    let mensaje = "🛒 *Nuevo Pedido J&M STORE - Hogar*\n\n";
+    let total = 0;
+
+    cart.forEach(item => {
+        mensaje += `• ${item.name} x${item.qty} = $${(item.price * item.qty).toLocaleString()}\n`;
+        total += item.price * item.qty;
+    });
+
+    mensaje += `\n💰 *Total:* $${total.toLocaleString()}`;
+    mensaje += "\n\n👤 Nombre:";
+    mensaje += "\n📍 Dirección:";
+    mensaje += "\n📞 Teléfono:";
+
+    let url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+}
+
+window.openCheckout = openCheckout;
+
+// Modal de producto
+function initProductModal() {
+    const productModal = document.getElementById("productModal");
+    const modalImage = document.getElementById("modal-image");
+    const modalName = document.getElementById("modal-name");
+    const modalDescription = document.getElementById("modal-description");
+    const modalPrice = document.getElementById("modal-price");
+    const modalAdd = document.getElementById("modal-add");
+    const closeProduct = document.querySelector(".close-product");
+
+    let selectedName = "";
+    let selectedPrice = 0;
+
+    document.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", function(e) {
+            if (e.target.classList.contains("add") || e.target.tagName === "IMG") return;
+            
+            selectedName = card.dataset.name;
+            selectedPrice = parseInt(card.dataset.price);
+            
+            modalImage.src = card.querySelector("img").src;
+            modalName.innerText = selectedName;
+            modalDescription.innerText = card.dataset.description || "Sin descripción";
+            modalPrice.innerText = selectedPrice.toLocaleString();
+            
+            productModal.style.display = "flex";
+        });
+    });
+
+    modalAdd.addEventListener("click", function() {
+        addToCart(selectedName, selectedPrice);
+        productModal.style.display = "none";
+    });
+
+    closeProduct.addEventListener("click", function() {
+        productModal.style.display = "none";
+    });
+
+    productModal.addEventListener("click", function(e) {
+        if (e.target === productModal) {
+            productModal.style.display = "none";
+        }
+    });
+}
+
+// Modal de imagen
+function initImageModal() {
+    const imageModal = document.getElementById("imageModal");
+    const imageModalImg = document.getElementById("modalImg");
+    const closeZoom = document.querySelector("#imageModal .close");
+    const prevBtn = document.querySelector(".prev");
+    const nextBtn = document.querySelector(".next");
+    const indicatorsContainer = document.querySelector(".indicators");
+
+    let currentImages = [];
+    let currentIndex = 0;
+
+    function createIndicators() {
+        indicatorsContainer.innerHTML = "";
+        currentImages.forEach((_, index) => {
+            const dot = document.createElement("span");
+            if (index === currentIndex) dot.classList.add("active");
+            dot.addEventListener("click", () => {
+                currentIndex = index;
+                updateImage();
+            });
+            indicatorsContainer.appendChild(dot);
+        });
+    }
+
+    function updateImage() {
+        imageModalImg.style.opacity = 0;
+        setTimeout(() => {
+            imageModalImg.src = currentImages[currentIndex].startsWith('http') ? currentImages[currentIndex] : currentImages[currentIndex];
+            imageModalImg.style.opacity = 1;
+            document.querySelectorAll(".indicators span").forEach((dot, i) => {
+                dot.classList.toggle("active", i === currentIndex);
+            });
+        }, 150);
+    }
+
+    document.querySelectorAll(".card img").forEach(img => {
+        img.addEventListener("click", function(e) {
+            e.stopPropagation();
+            const card = this.closest(".card");
+            
+            if (card.dataset.images) {
+                currentImages = card.dataset.images.split(",").map(src => src.trim());
+            } else {
+                currentImages = [this.src];
+            }
+            
+            currentIndex = 0;
+            imageModalImg.src = currentImages[0];
+            imageModal.style.display = "flex";
+            createIndicators();
+        });
+    });
+
+    closeZoom.addEventListener("click", () => {
+        imageModal.style.display = "none";
+    });
+
+    imageModal.addEventListener("click", function(e) {
+        if (e.target === imageModal) {
+            imageModal.style.display = "none";
+        }
+    });
+
+    nextBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        currentIndex = (currentIndex + 1) % currentImages.length;
+        updateImage();
+    });
+
+    prevBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+        updateImage();
+    });
+}
+
+// Cerrar carrito al hacer clic fuera
+document.addEventListener('click', function(e) {
+    const cartBox = document.querySelector('.cart-box');
+    const dropdown = document.getElementById('cart-dropdown');
+    
+    if (!cartBox.contains(e.target) && dropdown.style.display === 'block') {
+        dropdown.style.display = 'none';
+    }
+});
+</script>
+</body>
+</html>

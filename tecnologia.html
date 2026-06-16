@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>TechStore | Catálogo de Tecnología y Audio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #eef2f5;
+}
+
+/* BOTÓN VOLVER */
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+.back-btn {
+    background: #1e2a3e;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+.back-btn:hover {
+    background: #0f1a24;
+    transform: translateX(-5px);
+}
+
+/* CONTENEDOR PRINCIPAL */
+.wrapper {
+    width: 95%;
+    max-width: 1400px;
+    margin: 40px auto;
+    background: #ffffff;
+    border-radius: 40px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #0b3b5f, #1e88e5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -0.5px;
+}
+.cart-box {
+    position: relative;
+}
+.cart {
+    background: #f39c12;
+    color: #1e2a3e;
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 12px rgba(243,156,18,0.3);
+}
+.cart:hover {
+    background: #e67e22;
+    transform: scale(0.97);
+}
+.cart-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 55px;
+    background: #fff;
+    width: 340px;
+    border-radius: 24px;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.15);
+    padding: 18px;
+    z-index: 100;
+    border: 1px solid #e2e8f0;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+    background: #fef9e7;
+    padding: 8px 12px;
+    border-radius: 40px;
+}
+.cart-item button {
+    background: none;
+    border: none;
+    color: #e67e22;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* BUSCADOR */
+.search-container {
+    margin-bottom: 25px;
+}
+.search-box {
+    display: flex;
+    gap: 12px;
+    max-width: 620px;
+    margin: 0 auto;
+}
+.search-input {
+    flex: 1;
+    padding: 14px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 60px;
+    font-size: 16px;
+    transition: 0.2s;
+}
+.search-input:focus {
+    outline: none;
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 3px rgba(30,136,229,0.2);
+}
+.search-btn {
+    background: #1e2a3e;
+    color: white;
+    border: none;
+    padding: 0 30px;
+    border-radius: 60px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.search-btn:hover {
+    background: #0f1a24;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(135deg, #0b3b5f, #1e88e5);
+    padding: 45px 30px;
+    border-radius: 48px;
+    margin-bottom: 45px;
+    text-align: center;
+    color: white;
+}
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+.hero p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* RESULTADOS COUNT */
+.results-count {
+    text-align: center;
+    margin: 10px auto 25px;
+    background: #e8f0fe;
+    width: fit-content;
+    padding: 6px 22px;
+    border-radius: 60px;
+    font-weight: 500;
+    color: #0b3b5f;
+}
+.results-count span {
+    font-weight: 800;
+    color: #f39c12;
+}
+
+/* PRODUCTOS GRID */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+}
+.card {
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    border: 1px solid #e9edf2;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 35px rgba(0,0,0,0.08);
+    border-color: #f39c12;
+}
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 24px;
+    background: #f5f7fa;
+    cursor: pointer;
+}
+.price {
+    font-weight: 800;
+    font-size: 22px;
+    margin: 14px 0;
+    color: #f39c12;
+}
+.btn {
+    padding: 12px;
+    border: none;
+    border-radius: 60px;
+    background: #1e2a3e;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s;
+    font-size: 15px;
+}
+.btn:hover {
+    background: #f39c12;
+    transform: scale(0.97);
+}
+.no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 55px;
+    background: #fef5e7;
+    border-radius: 50px;
+    color: #7f5e3a;
+}
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #1e2a3e;
+    color: #eef2f5;
+    border-radius: 40px;
+    margin-top: 50px;
+    font-weight: 500;
+}
+
+/* MODALES */
+#imageModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+#imageModal img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 24px;
+}
+.modal-content {
+    position: relative;
+}
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+}
+.prev { left: 20px; }
+.next { right: 20px; }
+#imageModal .close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 34px;
+    color: white;
+    cursor: pointer;
+    background: rgba(0,0,0,0.6);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.indicators {
+    display: flex;
+    gap: 12px;
+    position: absolute;
+    bottom: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.indicators span {
+    width: 12px;
+    height: 12px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    cursor: pointer;
+}
+.indicators span.active {
+    background: white;
+    transform: scale(1.2);
+}
+
+.product-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1100;
+}
+.product-content {
+    background: white;
+    padding: 28px;
+    border-radius: 44px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    position: relative;
+}
+.close-product {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-size: 32px;
+    cursor: pointer;
+    color: #64748b;
+}
+@media (max-width: 700px) {
+    .wrapper { padding: 18px; }
+    .hero h1 { font-size: 28px; }
+    .logo { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="back-button">
+    <a href="javascript:history.back()" class="back-btn">← Volver</a>
+</div>
+
+<div class="wrapper">
+    <header>
+        <div class="logo">🎧 TECHSTORE · Innovación y Sonido</div>
+        <div class="cart-box">
+            <div class="cart" onclick="toggleCart()">🛒 <span id="cart-count">0</span> | $<span id="cart-total">0</span></div>
+            <div class="cart-dropdown" id="cart-dropdown">
+                <div id="cart-items"></div>
+                <hr>
+                <strong>Total: $<span id="dropdown-total">0</span></strong>
+                <button class="btn" style="margin-top:12px;" onclick="openCheckout()">💬 Finalizar compra por WhatsApp</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar audífonos, cámaras, parlantes, micrófonos, Alexa...">
+            <button class="search-btn" onclick="searchProducts()">🔍 Buscar</button>
+        </div>
+        <div id="resultsCount" class="results-count">🎧 Mostrando <span id="visibleCount">0</span> de <span id="totalCount">0</span> productos tecnológicos</div>
+    </div>
+
+    <div class="hero">
+        <h1>📡 Tecnología de Vanguardia</h1>
+        <p>Audífonos, Micrófonos, Cámaras, Parlantes, Alexa y más — calidad y precio imbatibles</p>
+    </div>
+
+    <!-- CATÁLOGO COMPLETO (productos solicitados) -->
+    <div class="products" id="productos-lista">
+        <!-- 1. AUDIFONOS DEPORTIVOS EARPODS RECARGABLES BLUETOOTH -->
+        <div class="card" data-name="AUDIFONOS DEPORTIVOS EARPODS RECARGABLES BLUETOOTH" data-price="42000" data-description="Frecuencia 20-20Hz, Impedancia 32, Conector Tipo C, Batería 70mAh, IPX6. Diseño de oído abierto (conducción ósea), resistencia al sudor, ultraligeros para running y ciclismo." data-images="audifonos-deportivos.jpeg">
+            <img src="audifonos-deportivos.jpeg" alt="Audífonos Deportivos">
+            <h4>AUDIFONOS DEPORTIVOS EARPODS</h4>
+            <div class="price">$42.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 2. AUDIFONOS BLUETOOTH CANCELACION RUIDO TWS M149 -->
+        <div class="card" data-name="AUDIFONOS BLUETOOTH CANCELACION RUIDO TWS M149" data-price="47000" data-description="Bluetooth 6.0, autonomía 4-5h, cancelación de ruido, distancia 10m, IPX5, pantalla LED digital. Ideal para juegos y música." data-images="audifonos-m149.jpeg">
+            <img src="audifonos-m149.jpeg" alt="TWS Cancelación Ruido">
+            <h4>AUDIFONOS TWS CANCELACION RUIDO</h4>
+            <div class="price">$47.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 3. AUDIFONOS INALAMBRICOS ULTRAPODS PRO -->
+        <div class="card" data-name="AUDIFONOS INALAMBRICOS ULTRAPODS PRO BLUETOOTH" data-price="27000" data-description="True Wireless, alcance 10m, batería 5h (18h con estuche), altavoz 8mm, manos libres, resistencia IP. Baja latencia y gran estabilidad." data-images="ultrapods-pro.jpeg">
+            <img src="ultrapods-pro.jpeg" alt="UltraPods Pro">
+            <h4>ULTRAPODS PRO BLUETOOTH</h4>
+            <div class="price">$27.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 4. AUDIFONOS BLUETOOTH BOSE REPLICA 1.1 -->
+        <div class="card" data-name="AUDIFONOS BLUETOOTH BOSE REPLICA 1.1" data-price="63000" data-description="Estuche de carga, resistentes al agua, cancelación de ruido, micrófono, duración 8h. Sonido superior y comodidad absoluta." data-images="bose-replica.jpeg">
+            <img src="bose-replica.jpeg" alt="Bose Réplica">
+            <h4>BOSE REPLICA 1.1</h4>
+            <div class="price">$63.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 5. MICROFONO INALAMBRICO SOLAPA SX21 TC (x2) pero solo se muestra uno en catalogo (evitando duplicado visual pero mantener datos) -->
+        <div class="card" data-name="MICROFONO INALAMBRICO SOLAPA SX21 TC CANCELACION RUIDO" data-price="84000" data-description="Para entrevistas, grabaciones, presentaciones. Inalámbrico, formato solapa, salida USB-C, incluye 2 micrófonos, frecuencia 2.4Hz. Plug & Play, audio cristalino sin eco." data-images="micro-sx21.jpeg">
+            <img src="micro-sx21.jpeg" alt="Micrófono Solapa">
+            <h4>MICRÓFONO SOLAPA SX21 DUAL</h4>
+            <div class="price">$84.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 6. ALEXA ECHO DOT -->
+        <div class="card" data-name="ALEXA ECHO DOT (5ta Gen)" data-price="315000" data-description="Control por voz con Alexa, sonido mejorado con graves profundos, diseño elegante, WiFi+Bluetooth. Convierte tu hogar en inteligente." data-images="echo-dot.jpeg">
+            <img src="echo-dot.jpeg" alt="Echo Dot">
+            <h4>ALEXA ECHO DOT</h4>
+            <div class="price">$315.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 7. ALEXA ECHO POP -->
+        <div class="card" data-name="ALEXA ECHO POP" data-price="255000" data-description="Pequeño, elegante y potente. Sonido nítido, compatible con Alexa, control de hogar inteligente, conexión WiFi/Bluetooth." data-images="echo-pop.jpeg">
+            <img src="echo-pop.jpeg">
+            <h4>ALEXA ECHO POP</h4>
+            <div class="price">$255.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 8. CAMARA 3 ANTENAS V380 WIFI LAN -->
+        <div class="card" data-name="CAMARA 3 ANTENAS V380 WIFI LAN" data-price="64500" data-description="Cámara de seguridad con 3 antenas, conexión WiFi/LAN, visión nocturna, detección de movimiento, audio bidireccional." data-images="camara-v380.jpeg">
+            <img src="camara-v380.jpeg" alt="Cámara V380">
+            <h4>CÁMARA 3 ANTENAS V380</h4>
+            <div class="price">$64.500</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 9. CAMARA DE EXTERIOR DOBLE LENTE V380 -->
+        <div class="card" data-name="CAMARA DE EXTERIOR DOBLE LENTE V380" data-price="120000" data-description="Doble lente para cobertura amplia, visión nocturna, detección de movimiento, audio bidireccional, resistente a la intemperie." data-images="camara-doble-lente.jpeg">
+            <img src="camara-doble-lente.jpeg" alt="Cámara Doble Lente">
+            <h4>CÁMARA EXTERIOR DOBLE LENTE</h4>
+            <div class="price">$120.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        
+
+        <!-- 11. CAMARA DOMO SEGURIDAD WIFI IP66 -->
+        <div class="card" data-name="CAMARA DOMO SEGURIDAD WIFI FULL SMART IP66" data-price="87000" data-description="Visión nocturna, zoom óptico 10x/digital 10x, resolución 5MP/1080p, 360°, resistente IP66, acceso remoto." data-images="camara-domo.jpeg">
+            <img src="camara-domo.jpeg">
+            <h4>CÁMARA DOMO IP66 360°</h4>
+            <div class="price">$87.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 12. CAMARA DVR PARA CARRO -->
+        <div class="card" data-name="CAMARA DVR PARA CARRO 3 VÍAS" data-price="84000" data-description="Cámara frontal + interior + trasera, grabación continua, visión nocturna, evidencia siempre activa." data-images="camara-dvr.jpeg">
+            <img src="camara-dvr.jpeg">
+            <h4>CÁMARA DVR PARA CARRO</h4>
+            <div class="price">$84.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 13. CAMARA IP TIPO BOMBILLO V360 PRO -->
+        <div class="card" data-name="CAMARA IP TIPO BOMBILLO V360 PRO PANORAMA" data-price="50000" data-description="Resolución 1080P, vista panorámica 360°, base E27 (atornilla a socket), comunicación bidireccional, detección de movimiento, almacenamiento en nube." data-images="camara-bombillo.jpeg">
+            <img src="camara-bombillo.jpeg" alt="Cámara Bombillo">
+            <h4>CÁMARA BOMBILLO 360°</h4>
+            <div class="price">$50.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 14. Cámara Para Computador -->
+        <div class="card" data-name="CÁMARA PARA COMPUTADOR USB" data-price="25000" data-description="Cámara de escritorio para PC, plug-and-play, videollamadas nítidas, fácil instalación." data-images="camara-pc.jpeg">
+            <img src="camara-pc.jpeg">
+            <h4>CÁMARA PARA COMPUTADOR</h4>
+            <div class="price">$25.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+
+        <!-- 16. LAMPARA LED PANEL SOLAR SENSOR MOVIMIENTO -->
+        <div class="card" data-name="LAMPARA LED SOLAR SENSOR MOVIMIENTO TIPO CAMARA" data-price="30000" data-description="Diseño cámara disuasorio, 77 LEDs, panel solar, sensor movimiento, carga automática, batería interna, ABS resistente." data-images="lampara-solar.jpeg">
+            <img src="lampara-solar.jpeg" alt="Lámpara Solar">
+            <h4>LÁMPARA SOLAR TIPO CÁMARA</h4>
+            <div class="price">$30.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 17. LAMPARA SOLAR JORTAN WALL LAMP -->
+        <div class="card" data-name="LAMPARA SOLAR JORTAN WALL LAMP" data-price="32000" data-description="Luz blanca, IP66, sensor movimiento + control luz, batería 1800mAH, carga 6-8h, ideal exteriores." data-images="jortan-wall.jpeg">
+            <img src="jortan-wall.jpeg">
+            <h4>LÁMPARA SOLAR JORTAN WALL</h4>
+            <div class="price">$32.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 18. MINI LAMPARA SOLAR JORTAN STREET LAMP -->
+        <div class="card" data-name="MINI LAMPARA SOLAR JORTAN STREET LAMP" data-price="33000" data-description="Voltaje 110V, sensor movimiento, resistente al agua, luz fría, diseño moderno." data-images="jortan-street.jpeg">
+            <img src="jortan-street.jpeg" alt="Mini Street Lamp">
+            <h4>MINI LÁMPARA SOLAR STREET</h4>
+            <div class="price">$33.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 19. PARLANTE JBL CHARGE5 -->
+        <div class="card" data-name="PARLANTE JBL CHARGE5 BLUETOOTH" data-price="54000" data-description="Autonomía 6h, Bluetooth+FM+USB, driver optimizado, agudos independientes, resistente salpicaduras, sonido natural y potente." data-images="jbl-charge5.jpeg">
+            <img src="jbl-charge5.jpeg">
+            <h4>PARLANTE JBL CHARGE5</h4>
+            <div class="price">$54.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 20. PARLANTE BOOMBEST CUADRADO LN-836BT -->
+        <div class="card" data-name="PARLANTE BOOMBEST CUADRADO LN-836BT" data-price="45000" data-description="Bajos potentes, conexión Bluetooth, diseño cuadrado moderno, portátil, fiesta a cualquier parte." data-images="boombest.jpeg">
+            <img src="boombest.jpeg">
+            <h4>BOOMBEST CUADRADO LN-836BT</h4>
+            <div class="price">$45.000</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+
+        <!-- 21. COMBO RELOJ PARLANTE 2 MICROFONOS PORTATIL -->
+        <div class="card" data-name="COMBO RELOJ PARLANTE + 2 MICROFONOS BLUETOOTH" data-price="67500" data-description="Potencia 5W, batería 6h, Bluetooth, incluye 2 micrófonos, diseño portátil color azul, ideal para karaoke y reuniones." data-images="reloj-1.jpeg">
+            <img src="reloj-1.jpeg" alt="Combo Parlante">
+            <h4>COMBO RELOJ PARLANTE + 2 MIC</h4>
+            <div class="price">$67.500</div>
+            <button class="btn add">Agregar al carrito</button>
+        </div>
+    </div>
+
+    <footer>
+        🎧 TechStore — Tecnología que conecta contigo 🚀
+    </footer>
+</div>
+
+<!-- MODALES -->
+<div class="product-modal" id="productModal">
+    <div class="product-content">
+        <span class="close-product">&times;</span>
+        <img id="modal-image" src="" alt="Producto">
+        <h2 id="modal-name"></h2>
+        <p id="modal-description"></p>
+        <p><strong>Precio: $<span id="modal-price"></span></strong></p>
+        <button id="modal-add" class="btn">➕ Agregar al carrito</button>
+    </div>
+</div>
+
+<div id="imageModal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <span class="prev">&#10094;</span>
+        <img id="modalImg" src="">
+        <span class="next">&#10095;</span>
+        <div class="indicators"></div>
+    </div>
+</div>
+
+<script>
+let cart = [];
+
+function updateCart() {
+    let count = 0, total = 0, html = "";
+    cart.forEach((item, idx) => {
+        count += item.qty;
+        total += item.price * item.qty;
+        html += `<div class="cart-item">${item.name} x${item.qty} <button onclick="removeItem(${idx})">🗑️</button></div>`;
+    });
+    document.getElementById("cart-count").innerText = count;
+    document.getElementById("cart-total").innerText = total.toLocaleString();
+    document.getElementById("dropdown-total").innerText = total.toLocaleString();
+    document.getElementById("cart-items").innerHTML = html || "📭 Carrito vacío";
+    localStorage.setItem("techCart", JSON.stringify(cart));
+}
+
+function addToCart(name, price) {
+    let exist = cart.find(i => i.name === name);
+    if (exist) exist.qty++;
+    else cart.push({ name, price, qty: 1 });
+    updateCart();
+    toastMessage(`🎧 ${name} agregado`);
+}
+
+function toastMessage(msg) {
+    let toast = document.createElement("div");
+    toast.innerText = msg;
+    toast.style.position = "fixed";
+    toast.style.bottom = "25px";
+    toast.style.left = "50%";
+    toast.style.transform = "translateX(-50%)";
+    toast.style.backgroundColor = "#1e2a3e";
+    toast.style.color = "white";
+    toast.style.padding = "12px 28px";
+    toast.style.borderRadius = "60px";
+    toast.style.zIndex = "9999";
+    toast.style.fontWeight = "600";
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 1800);
+}
+
+function removeItem(idx) { cart.splice(idx, 1); updateCart(); }
+window.removeItem = removeItem;
+function toggleCart() { let d = document.getElementById("cart-dropdown"); d.style.display = d.style.display === "block" ? "none" : "block"; }
+window.toggleCart = toggleCart;
+
+function openCheckout() {
+    if (cart.length === 0) return alert("🛒 Agrega productos al carrito");
+    let numero = "573213850020";
+    let mensaje = "🛍️ *NUEVO PEDIDO TECHSTORE*\n\n";
+    let total = 0;
+    cart.forEach(item => { mensaje += `• ${item.name} x${item.qty} = $${(item.price * item.qty).toLocaleString()}\n`; total += item.price * item.qty; });
+    mensaje += `\n💰 *Total:* $${total.toLocaleString()}\n👤 Nombre:\n📍 Dirección:\n📞 Teléfono:`;
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`, "_blank");
+}
+window.openCheckout = openCheckout;
+
+document.querySelectorAll(".add").forEach(btn => btn.addEventListener("click", (e) => { e.stopPropagation(); let card = e.target.closest(".card"); addToCart(card.dataset.name, parseInt(card.dataset.price)); }));
+
+function searchProducts() {
+    let term = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+    let visible = 0;
+    cards.forEach(c => { let match = term === "" || c.dataset.name.toLowerCase().includes(term); c.style.display = match ? "block" : "none"; if (match) visible++; });
+    document.getElementById("visibleCount").innerText = visible;
+    document.getElementById("totalCount").innerText = cards.length;
+}
+document.getElementById("searchInput").addEventListener("input", searchProducts);
+
+function initProductModal() {
+    const modal = document.getElementById("productModal");
+    let selectedCard = null;
+    document.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", (e) => {
+            if (e.target.classList.contains("add") || e.target.tagName === "IMG") return;
+            selectedCard = card;
+            document.getElementById("modal-image").src = card.querySelector("img").src;
+            document.getElementById("modal-name").innerText = card.dataset.name;
+            document.getElementById("modal-description").innerText = card.dataset.description || "Producto tecnológico de alta calidad.";
+            document.getElementById("modal-price").innerText = parseInt(card.dataset.price).toLocaleString();
+            modal.style.display = "flex";
+        });
+    });
+    document.getElementById("modal-add").onclick = () => { if(selectedCard) { addToCart(selectedCard.dataset.name, parseInt(selectedCard.dataset.price)); modal.style.display = "none"; } };
+    document.querySelector(".close-product").onclick = () => modal.style.display = "none";
+    modal.onclick = (e) => { if(e.target === modal) modal.style.display = "none"; };
+}
+
+function initImageModal() {
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeBtn = modal.querySelector(".close");
+    document.querySelectorAll(".card img").forEach(img => {
+        img.addEventListener("click", (e) => { e.stopPropagation(); modalImg.src = img.src; modal.style.display = "flex"; });
+    });
+    closeBtn.onclick = () => modal.style.display = "none";
+    modal.onclick = (e) => { if(e.target === modal) modal.style.display = "none"; };
+}
+
+if(localStorage.getItem("techCart")) cart = JSON.parse(localStorage.getItem("techCart"));
+updateCart();
+initProductModal();
+initImageModal();
+searchProducts();
+
+document.addEventListener("click", function(e) {
+    let cartBox = document.querySelector(".cart-box");
+    let dropdown = document.getElementById("cart-dropdown");
+    if(cartBox && !cartBox.contains(e.target) && dropdown.style.display === "block") dropdown.style.display = "none";
+});
+</script>
+</body>
+</html>
